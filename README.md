@@ -1,25 +1,65 @@
 # Learn Termux
 
+<p align="center">
+  <img src="assets/images/termux-banner.png" alt="Learn Termux visual banner" width="100%">
+</p>
+
+<p align="center">
+  <strong>Turn your Android phone into a practical Linux learning environment.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/felix202422/learn-termux/actions/workflows/markdown-links.yml"><img src="https://github.com/felix202422/learn-termux/actions/workflows/markdown-links.yml/badge.svg" alt="Markdown links"></a>
+  <a href="https://github.com/felix202422/learn-termux/blob/main/LICENSE"><img src="https://img.shields.io/github/license/felix202422/learn-termux" alt="License"></a>
+  <a href="https://github.com/felix202422/learn-termux/commits/main"><img src="https://img.shields.io/github/last-commit/felix202422/learn-termux" alt="Last commit"></a>
+  <a href="https://github.com/felix202422/learn-termux/stargazers"><img src="https://img.shields.io/github/stars/felix202422/learn-termux" alt="Stars"></a>
+</p>
+
 A practical, beginner-friendly guide to installing, configuring, and using [Termux](https://termux.dev/) on Android. Learn Linux fundamentals, programming, Git, automation, and responsible system administration directly from your phone.
 
-[![Markdown links](https://github.com/felix202422/learn-termux/actions/workflows/markdown-links.yml/badge.svg)](https://github.com/felix202422/learn-termux/actions/workflows/markdown-links.yml)
+## Contents
+
+- [What is Termux?](#what-is-termux)
+- [Learning path](#learning-path)
+- [Installation checklist](#installation-checklist)
+- [Quick start](#quick-start)
+- [Guide](#guide)
+- [Official resources](#official-resources)
+- [Contributing](#contributing)
 
 ## What is Termux?
 
 Termux is an open-source terminal emulator and Linux environment for Android. It provides a shell and a package ecosystem without requiring root access. It is useful for learning command-line skills, writing code, managing files, connecting to remote servers, and running local development tools.
 
-## What you will learn
+## Learning path
 
-- Install Termux from a trusted source
-- Perform the first-time setup
-- Manage packages and storage permissions
-- Use common Linux commands
-- Install Python, Node.js, Git, OpenSSH, and editors
-- Clone and manage GitHub repositories
-- Run a local development server
-- Automate backups and repetitive tasks
-- Use Termux add-ons responsibly
-- Practice cybersecurity only in authorized environments
+The recommended path is to start with installation and shell basics, then move into programming, GitHub, local servers, and automation.
+
+```mermaid
+flowchart LR
+    A[Install Termux] --> B[First-time setup]
+    B --> C[Learn shell commands]
+    C --> D[Install Python and Git]
+    D --> E[Clone a GitHub repository]
+    E --> F[Run a local web server]
+    F --> G[Automate a backup]
+    G --> H[Build and share a project]
+```
+
+A downloadable PNG version is available at [assets/images/learning-path.png](assets/images/learning-path.png).
+
+## Installation checklist
+
+Use this checklist as you work through the guide:
+
+- [ ] Download Termux from an official source
+- [ ] Open Termux successfully
+- [ ] Update packages
+- [ ] Enable storage access
+- [ ] Install Git and Python
+- [ ] Run your first Python program
+- [ ] Clone a GitHub repository
+- [ ] Complete one practical project
 
 ## Quick start
 
@@ -40,14 +80,20 @@ git --version
 
 ## Guide
 
-1. [Install Termux](docs/01-installation.md)
-2. [First-time setup](docs/02-first-setup.md)
-3. [Essential commands](docs/03-essential-commands.md)
-4. [Programming tools](docs/04-programming-tools.md)
-5. [Git and GitHub](docs/05-git-and-github.md)
-6. [Practical projects](docs/06-practical-projects.md)
-7. [Troubleshooting](docs/07-troubleshooting.md)
-8. [Security and responsible use](docs/08-security-and-responsible-use.md)
+| Stage | Guide | Outcome |
+|---|---|---|
+| 1 | [Install Termux](docs/01-installation.md) | Install safely from a trusted source |
+| 2 | [First-time setup](docs/02-first-setup.md) | Configure packages and storage |
+| 3 | [Essential commands](docs/03-essential-commands.md) | Navigate and manage files |
+| 4 | [Programming tools](docs/04-programming-tools.md) | Install Python, Node.js, Java, and editors |
+| 5 | [Git and GitHub](docs/05-git-and-github.md) | Clone, commit, and push code |
+| 6 | [Practical projects](docs/06-practical-projects.md) | Build useful examples |
+| 7 | [Troubleshooting](docs/07-troubleshooting.md) | Resolve common problems |
+| 8 | [Security and responsible use](docs/08-security-and-responsible-use.md) | Work safely and ethically |
+
+## Visual examples
+
+Add your own privacy-safe phone screenshots to the [screenshots folder](assets/images/screenshots/). Screenshots should show the expected result of each major step without exposing credentials or personal data.
 
 ## Official resources
 
