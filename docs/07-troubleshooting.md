@@ -39,3 +39,7 @@ pkg install package-name
 ## Start fresh
 
 Before removing Termux, back up important files. Uninstalling the app can remove its private home directory.
+
+---
+
+[← Previous guide](06-practical-projects.md) | [Back to contents](../README.md) | [Next guide →](08-security-and-responsible-use.md)

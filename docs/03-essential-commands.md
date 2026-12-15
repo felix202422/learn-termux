@@ -34,3 +34,7 @@ man command
 ``
 
 Some packages may not include manual pages by default. The `--help` option is usually the fastest first step.
+
+---
+
+[← Previous guide](02-first-setup.md) | [Back to contents](../README.md) | [Next guide →](04-programming-tools.md)

@@ -44,3 +44,7 @@ ssh -T git@github.com
 ## Safety
 
 Never commit passwords, API keys, private SSH keys, `.env` files, or authentication cookies. Add sensitive filenames to `.gitignore` before staging files.
+
+---
+
+[← Previous guide](04-programming-tools.md) | [Back to contents](../README.md) | [Next guide →](06-practical-projects.md)

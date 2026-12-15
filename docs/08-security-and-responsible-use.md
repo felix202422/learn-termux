@@ -27,3 +27,7 @@ Use `.gitignore`, environment variables, and a password manager where appropriat
 ## Scope
 
 This guide focuses on legitimate learning, programming, automation, and system administration. It does not provide instructions for unauthorized access, credential theft, malware, evasion, or disruption.
+
+---
+
+[← Previous guide](07-troubleshooting.md) | [Back to contents](../README.md)

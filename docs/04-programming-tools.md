@@ -50,3 +50,7 @@ cd ~/projects
 ```
 
 Use one directory per project and add a README, a `.gitignore`, and setup instructions to projects you share.
+
+---
+
+[← Previous guide](03-essential-commands.md) | [Back to contents](../README.md) | [Next guide →](05-git-and-github.md)

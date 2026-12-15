@@ -30,3 +30,7 @@ Install the main Termux application and its add-ons from the same source. Androi
 ## Android version and device differences
 
 Android vendors may restrict background processes or battery usage. If a long-running command stops unexpectedly, review the phone's battery-optimization settings for Termux. Do not disable security protections broadly; change only the setting needed for your own use.
+
+---
+
+[Back to contents](../README.md) | [Next guide →](02-first-setup.md)

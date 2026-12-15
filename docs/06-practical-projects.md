@@ -49,3 +49,7 @@ chmod +x ~/bin/backup-notes.sh
 ```
 
 Test scripts with sample data first and verify the destination before deleting anything.
+
+---
+
+[← Previous guide](05-git-and-github.md) | [Back to contents](../README.md) | [Next guide →](07-troubleshooting.md)

@@ -59,3 +59,7 @@ pkg list-installed > installed-packages.txt
 ```
 
 Do not commit private paths, tokens, passwords, or personal device information.
+
+---
+
+[← Previous guide](01-installation.md) | [Back to contents](../README.md) | [Next guide →](03-essential-commands.md)
