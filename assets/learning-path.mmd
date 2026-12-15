@@ -1,0 +1,15 @@
+flowchart LR
+    A[Install Termux] --> B[First-time setup]
+    B --> C[Learn shell commands]
+    C --> D[Install Python and Git]
+    D --> E[Clone a GitHub repository]
+    E --> F[Run a local web server]
+    F --> G[Automate a backup]
+    G --> H[Build and share a project]
+
+    classDef beginner fill:#0f766e,color:#fff,stroke:#5eead4,stroke-width:2px;
+    classDef developer fill:#1d4ed8,color:#fff,stroke:#93c5fd,stroke-width:2px;
+    classDef advanced fill:#b45309,color:#fff,stroke:#fcd34d,stroke-width:2px;
+    class A,B,C beginner;
+    class D,E,F developer;
+    class G,H advanced;
