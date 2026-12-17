@@ -1,5 +1,24 @@
 # 4. Initial configuration
 
+## Overview
+
+A fresh Termux install needs four things: updated packages, storage
+permission, starter tools, and a documented baseline. This chapter walks
+through each one.
+
+## Objectives
+
+After this chapter you will be able to:
+
+- Update the base system and explain what `pkg` does.
+- Grant and verify shared-storage access.
+- Install and verify starter tools.
+- Record your package baseline for backups.
+
+## Requirements
+
+- Termux installed — see [Installation](../03-installation/README.md).
+
 ## Update the base system
 
 ```bash
@@ -59,6 +78,33 @@ pkg list-installed > installed-packages.txt
 ```
 
 Do not commit private paths, tokens, passwords, or personal device information.
+
+## Verification
+
+The chapter is complete when all of these succeed:
+
+```bash
+pkg list-installed | head -5     # package system responds
+ls ~/storage/shared              # storage permission granted
+python --version                 # starter tools installed
+git --version
+```
+
+If `ls ~/storage/shared` fails, re-run `termux-setup-storage` and accept
+the Android prompt. Details are in
+[Storage and permissions](../12-storage-and-permissions/README.md).
+
+## Security considerations
+
+- Only grant the storage permission you understand — it lets Termux
+  scripts modify files the app may access.
+- Keep `installed-packages.txt` free of personal information if you
+  share it.
+
+## References
+
+- [Package Management (Termux Wiki)](https://wiki.termux.dev/wiki/Package_Management)
+- [Android storage (Termux Wiki)](https://wiki.termux.dev/wiki/Internal_and_external_storage)
 
 ---
 

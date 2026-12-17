@@ -1,5 +1,23 @@
 # 17. Practical projects
 
+## Overview
+
+Put the previous chapters together with three complete, runnable
+projects. Each project states which chapters it draws on.
+
+## Objectives
+
+By the end you will have:
+
+- Run a Python program from start to finish.
+- Served a website from your phone.
+- Automated a backup with a shell script.
+
+## Requirements
+
+- Chapters 3–5 completed (installation, configuration, shell basics).
+- Project 2 and 3 assume `python` and `bash` are installed.
+
 ## Project 1: Python hello world
 
 ```bash
@@ -49,6 +67,49 @@ chmod +x ~/bin/backup-notes.sh
 ```
 
 Test scripts with sample data first and verify the destination before deleting anything.
+
+## Project 4: Version-control a project with Git
+
+Combine [Git and GitHub](../08-git-and-github/README.md) with a real
+file:
+
+```bash
+mkdir -p ~/projects/my-notes && cd ~/projects/my-notes
+git init
+printf '# My notes\n\nLearned: pipes and redirection.\n' > NOTES.md
+git add NOTES.md
+git commit -m "Add first note"
+```
+
+To publish it, create an empty repository on GitHub and follow
+[chapter 8](../08-git-and-github/README.md#clone-a-repository) to add the
+remote and push.
+
+## Verification
+
+Each project is complete when its final command produces the expected
+result:
+
+| Project | Success looks like |
+|---|---|
+| 1 | `python app.py` prints `Hello from Android` |
+| 2 | The browser loads your page at `http://127.0.0.1:8000` |
+| 3 | The script prints `Backup created at …` and files exist at the destination |
+| 4 | `git log --oneline` shows your commit |
+
+## Security considerations
+
+- Never commit credentials or personal data to a Git repository.
+- Backups written to shared storage are visible to other apps — keep
+  sensitive data out of them or encrypt it first.
+
+## Next steps
+
+- Automate one of these projects — see
+  [Shell scripting](../13-shell-scripting/README.md) and
+  [Advanced workflows](../15-advanced-workflows/README.md).
+- Add your own project by opening a pull request (see
+  [CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 ---
 
