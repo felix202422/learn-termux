@@ -1,4 +1,4 @@
-# 6. Practical projects
+# 17. Practical projects
 
 ## Project 1: Python hello world
 
@@ -52,4 +52,4 @@ Test scripts with sample data first and verify the destination before deleting a
 
 ---
 
-[← Previous guide](05-git-and-github.md) | [Back to contents](../README.md) | [Next guide →](07-troubleshooting.md)
+[← Previous guide](../16-maintenance-and-troubleshooting/README.md) | [Back to contents](../README.md)

@@ -80,16 +80,27 @@ git --version
 
 ## Guide
 
-| Stage | Guide | Outcome |
+Browse the full chapter index in [docs/README.md](docs/README.md).
+
+| # | Guide | Outcome |
 |---|---|---|
-| 1 | [Install Termux](docs/01-installation.md) | Install safely from a trusted source |
-| 2 | [First-time setup](docs/02-first-setup.md) | Configure packages and storage |
-| 3 | [Essential commands](docs/03-essential-commands.md) | Navigate and manage files |
-| 4 | [Programming tools](docs/04-programming-tools.md) | Install Python, Node.js, Java, and editors |
-| 5 | [Git and GitHub](docs/05-git-and-github.md) | Clone, commit, and push code |
-| 6 | [Practical projects](docs/06-practical-projects.md) | Build useful examples |
-| 7 | [Troubleshooting](docs/07-troubleshooting.md) | Resolve common problems |
-| 8 | [Security and responsible use](docs/08-security-and-responsible-use.md) | Work safely and ethically |
+| 1 | [Introduction](docs/01-introduction/README.md) | Understand what Termux is and how it works |
+| 2 | [Requirements and compatibility](docs/02-requirements-and-compatibility/README.md) | Check your device before installing |
+| 3 | [Installation](docs/03-installation/README.md) | Install safely from a trusted source |
+| 4 | [Initial configuration](docs/04-initial-configuration/README.md) | Configure packages and storage |
+| 5 | [Linux fundamentals](docs/05-linux-fundamentals/README.md) | Navigate and manage files |
+| 6 | [Package management](docs/06-package-management/README.md) | Install, update, and remove packages |
+| 7 | [Programming environments](docs/07-programming-environments/README.md) | Install Python, Node.js, Java, and more |
+| 8 | [Git and GitHub](docs/08-git-and-github/README.md) | Clone, commit, and push code |
+| 9 | [Databases](docs/09-databases/README.md) | Run a local database |
+| 10 | [Networking](docs/10-networking/README.md) | Diagnose networks and transfer files |
+| 11 | [Cybersecurity and responsible use](docs/11-cybersecurity/README.md) | Work safely and ethically |
+| 12 | [Storage and permissions](docs/12-storage-and-permissions/README.md) | Understand Android storage boundaries |
+| 13 | [Shell scripting](docs/13-shell-scripting/README.md) | Automate tasks with Bash |
+| 14 | [Customization](docs/14-customization/README.md) | Tune the shell and appearance |
+| 15 | [Advanced workflows](docs/15-advanced-workflows/README.md) | Combine tools into real pipelines |
+| 16 | [Maintenance and troubleshooting](docs/16-maintenance-and-troubleshooting/README.md) | Recover from common failures |
+| 17 | [Practical projects](docs/17-practical-projects/README.md) | Build complete examples |
 
 ## Visual examples
 

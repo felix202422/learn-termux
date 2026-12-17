@@ -1,4 +1,4 @@
-# 4. Programming tools
+# 7. Programming environments
 
 ## Python
 
@@ -53,4 +53,4 @@ Use one directory per project and add a README, a `.gitignore`, and setup instru
 
 ---
 
-[← Previous guide](03-essential-commands.md) | [Back to contents](../README.md) | [Next guide →](05-git-and-github.md)
+[← Previous guide](../06-package-management/README.md) | [Back to contents](../README.md) | [Next guide →](../08-git-and-github/README.md)

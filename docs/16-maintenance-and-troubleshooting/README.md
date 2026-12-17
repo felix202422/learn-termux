@@ -1,4 +1,4 @@
-# 7. Troubleshooting
+# 16. Maintenance and troubleshooting
 
 ## Packages cannot be downloaded
 
@@ -42,4 +42,4 @@ Before removing Termux, back up important files. Uninstalling the app can remove
 
 ---
 
-[← Previous guide](06-practical-projects.md) | [Back to contents](../README.md) | [Next guide →](08-security-and-responsible-use.md)
+[← Previous guide](../15-advanced-workflows/README.md) | [Back to contents](../README.md) | [Next guide →](../17-practical-projects/README.md)

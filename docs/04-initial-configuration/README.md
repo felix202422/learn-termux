@@ -1,4 +1,4 @@
-# 2. First-time setup
+# 4. Initial configuration
 
 ## Update the base system
 
@@ -62,4 +62,4 @@ Do not commit private paths, tokens, passwords, or personal device information.
 
 ---
 
-[← Previous guide](01-installation.md) | [Back to contents](../README.md) | [Next guide →](03-essential-commands.md)
+[← Previous guide](../03-installation/README.md) | [Back to contents](../README.md) | [Next guide →](../05-linux-fundamentals/README.md)

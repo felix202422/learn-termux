@@ -1,4 +1,4 @@
-# 1. Installing Termux
+# 3. Installing Termux
 
 ## Before you begin
 
@@ -33,4 +33,4 @@ Android vendors may restrict background processes or battery usage. If a long-ru
 
 ---
 
-[Back to contents](../README.md) | [Next guide →](02-first-setup.md)
+[Back to contents](../README.md) | [Next guide →](../04-initial-configuration/README.md)

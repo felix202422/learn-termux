@@ -1,4 +1,4 @@
-# 5. Git and GitHub
+# 8. Git and GitHub
 
 ## Configure Git
 
@@ -47,4 +47,4 @@ Never commit passwords, API keys, private SSH keys, `.env` files, or authenticat
 
 ---
 
-[← Previous guide](04-programming-tools.md) | [Back to contents](../README.md) | [Next guide →](06-practical-projects.md)
+[← Previous guide](../07-programming-environments/README.md) | [Back to contents](../README.md) | [Next guide →](../09-databases/README.md)

@@ -1,4 +1,4 @@
-# 8. Security and responsible use
+# 11. Cybersecurity and responsible use
 
 Termux is a powerful development and administration environment. Use it only on devices, accounts, networks, and applications that you own or are explicitly authorized to test.
 
@@ -30,4 +30,4 @@ This guide focuses on legitimate learning, programming, automation, and system a
 
 ---
 
-[← Previous guide](07-troubleshooting.md) | [Back to contents](../README.md)
+[← Previous guide](../10-networking/README.md) | [Back to contents](../README.md) | [Next guide →](../12-storage-and-permissions/README.md)

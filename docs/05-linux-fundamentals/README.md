@@ -1,4 +1,4 @@
-# 3. Essential commands
+# 5. Linux fundamentals
 
 | Command | Purpose |
 |---|---|
@@ -37,4 +37,4 @@ Some packages may not include manual pages by default. The `--help` option is us
 
 ---
 
-[← Previous guide](02-first-setup.md) | [Back to contents](../README.md) | [Next guide →](04-programming-tools.md)
+[← Previous guide](../04-initial-configuration/README.md) | [Back to contents](../README.md) | [Next guide →](../06-package-management/README.md)
