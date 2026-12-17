@@ -31,7 +31,7 @@ Be careful with `rm -r` and commands copied from the internet. Read a command be
 ```bash
 command --help
 man command
-``
+```
 
 Some packages may not include manual pages by default. The `--help` option is usually the fastest first step.
 
