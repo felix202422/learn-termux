@@ -36,6 +36,10 @@ for releases of the guide.
 
 ### Fixed
 
+- Link-check CI: per-host request throttling so rate-limited hosts
+  (gnu.org) no longer fail the workflow with 429 responses; the check
+  now passes locally with the same lychee version the action pins
+  (v0.24.2). Also updated `actions/checkout` to v5.
 - Broken closing code fence in the essential-commands chapter.
 - Backup commands now use relative paths so restores land in the right
   place; rsync backup excludes its own destination directory.

@@ -13,10 +13,17 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
+      # Per-host throttling keeps strict hosts (gnu.org) from replying
+      # 429 Too Many Requests, which made earlier runs fail spuriously.
       - name: Check Markdown links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress "./**/*.md"
+          args: >-
+            --verbose --no-progress
+            --host-concurrency 1
+            --host-request-interval 2sec
+            --retry-wait-time 5
+            "./**/*.md"
           fail: true
