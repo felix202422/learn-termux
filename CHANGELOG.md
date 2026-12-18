@@ -10,12 +10,36 @@ for releases of the guide.
 
 ### Added
 
+- Documentation index (`docs/README.md`) with per-level study routes.
+- New chapters: introduction, requirements and compatibility, package
+  management, databases, networking, shell scripting, customization,
+  and advanced workflows.
+- Ten per-language programming guides (Bash/Zsh, Python, Java, C/C++,
+  JavaScript/Node.js, PHP/Composer, Ruby, Go, Rust, Maven).
+- `scripts/` with optional environment-check and backup helpers.
+- Tutorial structure template and writing rules in `CONTRIBUTING.md`.
 - `CHANGELOG.md` to document project changes.
-- Tutorial structure template in `CONTRIBUTING.md`.
+- Practical project 4: version-controlling a project with Git.
+
+### Changed
+
+- Restructured `docs/` from eight flat files into 17 numbered chapter
+  directories (existing content preserved via `git mv`).
+- Rewritten installation chapter: distribution-channel comparison,
+  Android version and architecture requirements, APK variants, update
+  and migration procedures.
+- Expanded chapters: initial configuration, Linux fundamentals,
+  cybersecurity and responsible use, maintenance and troubleshooting,
+  practical projects.
+- README overhaul: audience table, prerequisites, learning routes, full
+  chapter navigation; removed the stars badge.
 
 ### Fixed
 
-- Broken closing code fence in `docs/03-essential-commands.md`.
+- Broken closing code fence in the essential-commands chapter.
+- Backup commands now use relative paths so restores land in the right
+  place; rsync backup excludes its own destination directory.
+- Corrected wiki links for terminal settings and building packages.
 
 ## [0.2.0] - 2026-12-17
 

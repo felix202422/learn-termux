@@ -189,7 +189,7 @@ code — reinstall it with `pkg reinstall clang` if unsure.
 ## References
 
 - [Development Environments — C (Termux Wiki)](https://wiki.termux.dev/wiki/Development_Environments)
-- [Building packages (Termux Wiki)](https://wiki.termux.dev/wiki/Building_packages)
+- [Building packages (termux-packages wiki)](https://github.com/termux/termux-packages/wiki/Building-packages)
 - [termux/termux-packages](https://github.com/termux/termux-packages)
 - [Clang documentation](https://clang.llvm.org/docs/)
 - [CMake documentation](https://cmake.org/cmake/help/latest/)

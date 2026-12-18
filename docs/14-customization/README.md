@@ -228,7 +228,7 @@ both by editing the same two files.
 2. Broken prompt? Start a clean shell: `env -i bash --noprofile
    --norc` then edit `~/.bashrc` again.
 3. Property not applying? Compare against the
-   [Terminal settings wiki page](https://wiki.termux.dev/wiki/Termux)
+   [Terminal settings wiki page](https://wiki.termux.dev/wiki/Terminal_Settings)
    — property names are case- and spelling-sensitive.
 4. Add-on problems: confirm both apps come from the same source and
    are updated together.
@@ -251,7 +251,7 @@ both by editing the same two files.
 ## References
 
 - [Termux project](https://termux.dev/)
-- [Termux Wiki (terminal settings and properties)](https://wiki.termux.dev/wiki/Termux)
+- [Termux Wiki (terminal settings and properties)](https://wiki.termux.dev/wiki/Terminal_Settings)
 - [termux/termux-styling](https://github.com/termux/termux-styling)
 - [termux/termux-widget](https://github.com/termux/termux-widget)
 - [termux/termux-tools (`termux-reload-settings`)](https://github.com/termux/termux-tools)

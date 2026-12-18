@@ -148,7 +148,7 @@ sockets in some cases) are documented in
 - [Termux project](https://termux.dev/)
 - [OWASP — authorization and safe testing practices](https://owasp.org/www-project-web-security-testing-guide/)
 - [This repository's security policy](../../SECURITY.md)
-- [Responsible disclosure (CERT)](https://www.cert.org/vulnerability-management/report-vulnerabilities)
+- [CERT/CC — reporting a vulnerability](https://kb.cert.org/vuls/report/)
 
 ---
 
