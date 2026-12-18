@@ -41,7 +41,7 @@ for releases of the guide.
   place; rsync backup excludes its own destination directory.
 - Corrected wiki links for terminal settings and building packages.
 
-## [0.2.0] - 2026-12-17
+## [0.2.0] - 2026-12-15
 
 ### Added
 
@@ -54,7 +54,7 @@ for releases of the guide.
 
 - Refreshed the Termux learning guides in `docs/`.
 
-## [0.1.0] - 2026-12-17
+## [0.1.0] - 2026-12-15
 
 ### Added
 
@@ -65,4 +65,4 @@ for releases of the guide.
 
 [Unreleased]: https://github.com/felix202422/learn-termux/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/felix202422/learn-termux/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/felix202422/learn-termux/releases/tag/v0.1.0
+[0.1.0]: https://github.com/felix202422/learn-termux/tree/v0.1.0

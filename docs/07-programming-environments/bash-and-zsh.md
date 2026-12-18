@@ -34,7 +34,7 @@ environment in this chapter.
 | Package | `bash` (essential, preinstalled) | `zsh` |
 | User config | `~/.bashrc` | `~/.zshrc` |
 | System config | `$PREFIX/etc/bash.bashrc`, `$PREFIX/etc/profile` | `$PREFIX/etc/zshrc`, `$PREFIX/etc/zprofile` |
-| Homepage | <https://gnu.org/software/bash/> | <https://zsh.org/> |
+| Homepage | <https://www.gnu.org/software/bash/> | <https://zsh.org/> |
 
 Termux's `chsh` differs from the GNU/Linux one from `shadow`: it reads
 shells from `$PREFIX/bin` and stores the choice in `~/.termux/shell`
@@ -184,8 +184,8 @@ falls back only if the file is gone; run `chsh` before uninstalling.
 
 - [Shells (Termux Wiki)](https://wiki.termux.dev/wiki/Shells)
 - [termux-tools `chsh`](https://github.com/termux/termux-tools/blob/master/scripts/chsh.in)
-- [Bash reference manual (GNU)](https://gnu.org/software/bash/manual/)
-- [Zsh documentation](https://zsh.org/doc/)
+- [Bash reference manual (GNU)](https://www.gnu.org/software/bash/manual/)
+- [Zsh official site](https://zsh.org/)
 
 ---
 
