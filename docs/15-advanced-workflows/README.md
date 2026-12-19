@@ -1,4 +1,11 @@
-# 15. Advanced workflows
+# 🚀 15. Advanced workflows
+
+> [!NOTE]
+> **⏱ 60-second summary:** This chapter combines everything learned so
+> far into durable workflows — SSH into your phone, keep jobs alive
+> against Android's process killer, schedule recurring work, run a full
+> clone→edit→test→push loop in `tmux`, and back up with `rsync`. These
+> are the techniques that make Termux usable for real, ongoing work.
 
 ## Overview
 
@@ -48,7 +55,7 @@ Each workflow below composes tools from earlier chapters:
 
 ### Android process reality
 
-Termux has **no root and no `sudo`**. Long-running work fights two
+Termux has **no [root](../glossary.md#root) and no `sudo`**. Long-running work fights two
 Android behaviors: **Doze/battery optimization**, which pauses or
 starves background processes, and **phantom process killing (Android
 12+)**, which reaps background children — you will see
@@ -188,6 +195,35 @@ catches `rsync` failures hidden behind `tee`. Schedule it with
 — but shared storage is visible to other apps, so keep sensitive data
 out of it ([Storage and permissions](../12-storage-and-permissions/README.md)).
 
+A backup only helps if it reaches another device — this is the cycle
+the script above fits into:
+
+```mermaid
+flowchart LR
+    H["$HOME<br/>your files"] -->|"tar or rsync"| A["Backup archive"]
+    A -->|"copy off the phone"| B["SD card, PC, or cloud"]
+    B -->|"restore"| C["Fresh Termux install"]
+    C -->|"extract into ~"| H
+```
+
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Run the backup script once, then check both the files and the log:
+
+```bash
+bash ~/scripts/backup.sh
+ls -l ~/backups/home
+tail -5 ~/logs/backup-$(date +%F).log
+```
+
+You should see a populated copy of your home directory under
+`~/backups/home/`, and the log should end with a `[done]` timestamp —
+if it ends with a `[FAIL]` line instead, the trap recorded the failing
+line number to start debugging from.
+
+</details>
+
 ## Verification
 
 ```bash
@@ -261,6 +297,7 @@ termux-job-scheduler --job-id 3 --script ~/scripts/nightly.sh \
   unattended with your full Termux permissions. Keep `pkg upgrade`
   current so long-lived daemons get security fixes.
 
+> [!NOTE]
 > These commands were verified against official Termux documentation,
 > not tested on a physical Android device in this documentation build.
 
@@ -274,5 +311,30 @@ termux-job-scheduler --job-id 3 --script ~/scripts/nightly.sh \
 - [tmux wiki](https://github.com/tmux/tmux/wiki)
 
 ---
+
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Leaving long jobs in a plain background shell** → run them inside `tmux` while holding `termux-wake-lock` — Android's Doze and phantom-process killer reap forgotten processes.
+> - **Scheduling a script you have never run by hand** → test it interactively first — a broken script just fails silently on every period.
+> - **Installing the Termux:API app from a different store than Termux** → install both from the same source — otherwise `termux-job-scheduler` silently does nothing.
+> - **Keeping the only backup in `~/storage`** → copy archives off the phone — shared storage is visible to other apps and dies with the device.
+
+---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `termux-wake-lock` | keep the CPU awake while long jobs run |
+| `termux-wake-unlock` | release the wake lock (costs battery otherwise) |
+| `sshd` | start Termux's SSH server (port 8022) |
+| `ssh -p 8022 user@192.168.1.20` | log into the phone from your computer |
+| `tmux new -s dev` | create a named `tmux` session |
+| `tmux ls` | list running sessions |
+| `tmux attach -t dev` | re-attach to a session |
+| `termux-job-scheduler --pending` | list scheduled jobs |
+| `termux-job-scheduler --job-id 7 --cancel` | cancel one scheduled job |
+| `rsync -avh --delete ...` | run an incremental home-directory backup |
 
 [← Previous guide](../14-customization/README.md) | [Back to contents](../README.md) | [Next guide →](../16-maintenance-and-troubleshooting/README.md)

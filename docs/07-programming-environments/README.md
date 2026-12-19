@@ -1,14 +1,26 @@
-# 7. Programming environments
+# 💻 7. Programming environments
+
+> [!NOTE]
+> **⏱ 60-second summary:** This chapter shows how to install and verify
+> complete language toolchains — shells, Python, Java, C/C++,
+> JavaScript, PHP, Ruby, Go and Rust — with `pkg`, all living inside
+> `$PREFIX`. You also learn the Android limits that affect every
+> toolchain (no root, Bionic instead of glibc, background processes
+> killed) and how to keep each project's dependencies organized. Use it
+> to pick the right environment for a task instead of installing
+> everything at once.
 
 ## Overview
 
 Termux ships complete, native toolchains for the languages you are most
 likely to want: shells, Python, Java, C/C++, JavaScript, PHP, Ruby, Go and
 Rust, plus build tools such as `make`, `cmake` and Maven. Each environment
-is installed with `pkg` and lives entirely inside `$PREFIX`
-(`/data/data/com.termux/files/usr`) — no root, no containers, no desktop
-Linux required.
+is installed with [`pkg`](../glossary.md#package-manager-pkg-and-apt) and
+lives entirely inside `$PREFIX`
+(`/data/data/com.termux/files/usr`) — no [root](../glossary.md#root), no
+containers, no desktop Linux required.
 
+> [!NOTE]
 > **Verification note:** These commands were verified against official
 > Termux package documentation, not tested on a physical Android device in
 > this documentation build.
@@ -44,7 +56,8 @@ After this chapter you will be able to:
 | Rust | [rust.md](rust.md) | `rust` | Performance-critical tools, safe systems code |
 | Maven | [maven.md](maven.md) | `maven` (needs a JDK) | Reproducible Java builds |
 
-Package names come from the official Termux repositories
+Package names come from the official Termux
+[repositories](../glossary.md#package-repository-repo)
 (`pkg search <keyword>` to confirm what is available on your device). They
 are **not** the same as Debian/Ubuntu package names.
 
@@ -71,6 +84,11 @@ are **not** the same as Debian/Ubuntu package names.
    work fine without one.
 6. **Rolling release.** There is one version of each package. Upgrade with
    `pkg upgrade` regularly rather than pinning old versions.
+
+| ❌ Don't | ✅ Do |
+|---|---|
+| `sudo apt install python` | `pkg install python` — Termux has no `sudo`, and Debian packages target glibc |
+| Start a long build, then lock the screen | Run `termux-wake-lock` first, or keep Termux in the foreground |
 
 ## Editors
 
@@ -112,6 +130,24 @@ Each tool you have installed prints its path under `$PREFIX/bin`; the
 others stay silent until installed. Version checks for each toolchain are
 in its own guide.
 
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Install one toolchain and confirm it end to end:
+
+```bash
+pkg install python
+command -v python
+python --version
+```
+
+`command -v python` prints the executable's path under `$PREFIX/bin`,
+and `python --version` confirms the interpreter actually runs. Tools you
+have not installed stay silent in `command -v` — that silence is the
+signal, not an error.
+
+</details>
+
 ## Where to go next
 
 - Version control for your projects is **chapter 08,
@@ -134,6 +170,34 @@ in its own guide.
 - [Getting started (Termux Wiki)](https://wiki.termux.dev/wiki/Getting_started)
 - [termux/termux-packages](https://github.com/termux/termux-packages)
 
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Copying install commands from desktop Linux guides** → use
+>   `pkg install` — Debian/Ubuntu `.deb` files target glibc, not
+>   Android's Bionic libc.
+> - **Leaving a long build running with the screen off** → run
+>   `termux-wake-lock` first or keep Termux foreground — Android kills
+>   background processes with signal 9.
+> - **Writing paths like `/usr/bin/...` in scripts** → use
+>   `$PREFIX/bin` — Termux has no `/usr`.
+> - **Installing every toolchain "just in case"** → install only what
+>   the task needs — each toolchain costs storage and update time.
+
 ---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `pkg install nano` | Install an editor (or any toolchain package) |
+| `nano notes.txt` | Edit a file in the terminal |
+| `command -v python java javac clang node npm php ruby go rustc cargo mvn` | Print the path of each installed tool; silent for missing ones |
+| `mkdir -p ~/projects` | Create the directory that holds your projects |
+| `df -h ~` | Check free storage before installing toolchains |
+| `pkg search <keyword>` | Confirm a package name exists in Termux's repositories |
+| `termux-wake-lock` | Keep a long build alive in the background |
+| `termux-wake-unlock` | Release the wake lock when the job is done |
+| `pkg update && pkg upgrade` | Keep your toolchains current |
 
 [← Previous guide](../06-package-management/README.md) | [Back to contents](../README.md) | [Next guide →](../08-git-and-github/README.md)

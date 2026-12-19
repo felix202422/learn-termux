@@ -1,4 +1,10 @@
-# 4. Initial configuration
+# ⚙️ 4. Initial configuration
+
+> [!NOTE]
+> **⏱ 60-second summary:** A fresh install needs four steps — update
+> packages, grant storage access, install starter tools, and record a
+> package baseline. Doing them now gives you a working, documented
+> environment that the rest of the guide builds on.
 
 ## Overview
 
@@ -38,6 +44,11 @@ Android will display a permission prompt. After permission is granted, shared st
 ```text
 ~/storage/shared
 ```
+
+| ❌ Don't | ✅ Do |
+|---|---|
+| Skip `termux-setup-storage` and wonder why `~/storage/shared` is missing | Run it once and accept the Android prompt — shared storage only exists after you grant it |
+| Grant storage access you don't understand | Review what Termux can reach first — scripts can modify any file the app is allowed to access |
 
 Check it with:
 
@@ -94,6 +105,25 @@ If `ls ~/storage/shared` fails, re-run `termux-setup-storage` and accept
 the Android prompt. Details are in
 [Storage and permissions](../12-storage-and-permissions/README.md).
 
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Run the full verification sequence in one go:
+
+```bash
+pkg list-installed | head -5
+ls ~/storage/shared
+python --version
+git --version
+```
+
+You should see the first few installed package names, a listing of your
+shared storage folders (Downloads, DCIM, and so on), and version
+strings for Python and Git. If the storage listing fails, re-run
+`termux-setup-storage` and accept the prompt.
+
+</details>
+
 ## Security considerations
 
 - Only grant the storage permission you understand — it lets Termux
@@ -107,5 +137,26 @@ the Android prompt. Details are in
 - [Android storage (Termux Wiki)](https://wiki.termux.dev/wiki/Internal_and_external_storage)
 
 ---
+
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Skipping `termux-setup-storage`** → run it once right after install — `~/storage/shared` does not exist until Android grants the permission.
+> - **Running package updates only occasionally** → run `pkg update && pkg upgrade` regularly — the bootstrap ships with older packages that need refreshing.
+> - **Changing the mirror while downloads work** → keep the default selection — `termux-change-repo` is only for when downloads fail.
+> - **Committing `installed-packages.txt` unchanged** → scrub personal paths and device details first — the file is safe to share only after that.
+
+---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `pkg update && pkg upgrade` | refresh package lists and install all updates |
+| `termux-setup-storage` | request shared-storage permission from Android |
+| `ls ~/storage/shared` | list files in Android shared storage |
+| `pkg install git python nano curl wget openssh` | install the starter tool set |
+| `termux-change-repo` | switch to a different package mirror |
+| `pkg list-installed > installed-packages.txt` | save your package baseline for backups |
 
 [← Previous guide](../03-installation/README.md) | [Back to contents](../README.md) | [Next guide →](../05-linux-fundamentals/README.md)

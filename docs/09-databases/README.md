@@ -1,13 +1,20 @@
-# 9. Databases
+# 🗄️ 9. Databases
+
+> [!NOTE]
+> **⏱ 60-second summary:** Store structured data on your phone with the
+> two Termux-ready engines: file-based SQLite and client/server
+> PostgreSQL. You will create, query and back up both, and learn the
+> Android limits (no `sudo`, servers killed in the background) that
+> decide how a database may run here.
 
 ## Overview
 
-This chapter covers the two database options that are straightforward to
-run on Termux: **SQLite** (a file-based engine — no server at all) and
-**PostgreSQL** (a full client/server engine running locally). Both are
-official Termux packages, both work without root, and both are used here
-to store structured data from your own projects.
+Two database options run on Termux: **SQLite** (one file, no server) and
+**PostgreSQL** (client/server, running locally). Both are official
+packages, both work without root, and both store structured data from
+your own projects.
 
+> [!NOTE]
 > **Verification note:** These commands were verified against official
 > Termux package documentation, not tested on a physical Android device in
 > this documentation build.
@@ -34,17 +41,16 @@ After this chapter you will be able to:
 | | SQLite | PostgreSQL |
 |---|---|---|
 | Package | `sqlite` | `postgresql` |
-| Architecture | One database **file**, no server process | Client/server: a `postgres` daemon must run |
+| Architecture | One database **file**, no server process | Client/server: a `postgres` [daemon](../glossary.md#daemon-and-background-services) must run |
 | Commands | `sqlite3` | `initdb`, `pg_ctl`, `createdb`, `createuser`, `psql` |
 | Concurrency | Single writer, many readers | Full multi-user concurrency |
 | Setup | `pkg install sqlite`, then type | `initdb` once, then start the server each session |
 | Best for | Offline/mobile apps, prototypes, small data, learning SQL | Apps needing users, roles, rich SQL, larger data |
 | Data location | Any file you choose (e.g. `~/data/app.db`) | Cluster directory (`$PREFIX/var/lib/postgresql` here) |
 
-**Other engines:** MySQL/MariaDB availability in Termux has changed over
-time — do not assume a package name. Check your device with
-`pkg search mariadb` / `pkg search mysql`, and prefer SQLite or
-PostgreSQL for a supported, documented path.
+**Other engines:** MySQL/MariaDB availability in Termux has changed —
+check `pkg search mariadb` / `pkg search mysql` instead of assuming a
+name, and prefer SQLite or PostgreSQL for a documented path.
 
 ## SQLite
 
@@ -55,11 +61,15 @@ pkg install sqlite
 sqlite3 --version    # prints the SQLite version, e.g. 3.x.y (varies)
 ```
 
-SQLite needs no configuration and no server: the `sqlite3` command opens
-(or creates) a database file directly. Back up with
-`sqlite3 app.db ".backup backup.db"` — that produces a consistent copy
-even while the database is in use (`cp` is safe only when nothing else
-has the file open).
+SQLite needs no configuration or server: `sqlite3` opens (or creates)
+the file directly. Back up with `sqlite3 app.db ".backup backup.db"` —
+consistent even while the database is in use (`cp` is safe only when
+nothing else has the file open).
+
+| ❌ Don't | ✅ Do |
+|---|---|
+| `cp app.db backup.db` while the database is open | `sqlite3 app.db ".backup backup.db"` |
+| Leave PostgreSQL running after you finish | `pg_ctl -D $PREFIX/var/lib/postgresql stop` |
 
 ### Creating a database and running queries
 
@@ -71,12 +81,26 @@ sqlite3 inventory.db "INSERT INTO items (name, qty) VALUES ('USB cable', 3), ('p
 sqlite3 inventory.db -header -column "SELECT * FROM items;"
 ```
 
-Prefer an interactive session? Run `sqlite3 inventory.db` alone, type
-the same statements (each ends with `;`), and leave with `.quit`.
+Run `sqlite3 inventory.db` alone for an interactive session; each
+statement ends with `;`, exit with `.quit`.
+
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+```bash
+cd ~/data
+sqlite3 inventory.db "INSERT INTO items (name, qty) VALUES ('hdmi cable', 2);"
+sqlite3 inventory.db -header -column "SELECT * FROM items;"
+```
+
+Add a row, read the table back, then query it again later: everything
+persists in the single `inventory.db` file — no server to start or stop.
+
+</details>
 
 ## PostgreSQL
 
-The steps below follow the official Termux Wiki page (see References).
+Steps follow the official Termux Wiki (see References).
 
 ### 1. Installation
 
@@ -91,8 +115,8 @@ mkdir -p $PREFIX/var/lib/postgresql
 initdb $PREFIX/var/lib/postgresql
 ```
 
-`initdb` creates the cluster's system catalogs and configuration files.
-Do **not** run it again in a directory that already holds data.
+`initdb` creates the cluster's catalogs and configuration files. Do
+**not** run it again over a directory that already holds data.
 
 ### 3. Start the server
 
@@ -101,8 +125,7 @@ pg_ctl -D $PREFIX/var/lib/postgresql start
 pg_ctl -D $PREFIX/var/lib/postgresql status   # confirm it is up
 ```
 
-`start` prints a short confirmation whose wording varies by PostgreSQL
-version.
+`start` prints a short confirmation (wording varies by version).
 
 ### 4. Create a user and a database
 
@@ -117,7 +140,7 @@ createdb mydb                                     # database owned by your Termu
 psql mydb
 ```
 
-You get a `mydb=#` prompt. Useful meta-commands: `\dt` (list tables),
+You get a `mydb=#` prompt. Meta-commands: `\dt` (list tables),
 `\d items` (describe), `\q` (quit).
 
 ### 6. Stop the server
@@ -126,7 +149,7 @@ You get a `mydb=#` prompt. Useful meta-commands: `\dt` (list tables),
 pg_ctl -D $PREFIX/var/lib/postgresql stop
 ```
 
-Stop it when you are done — a forgotten server keeps running and drains
+Stop when you are done — a forgotten server keeps running and drains
 battery.
 
 ### Backing up PostgreSQL
@@ -138,8 +161,7 @@ pg_dump mydb > ~/data/mydb-backup.sql
 # later: createdb mydb_restore && psql mydb_restore < ~/data/mydb-backup.sql
 ```
 
-Physical backup of the data directory — stop the server first, then copy
-the whole cluster:
+Physical backup — stop the server first, then copy the whole cluster:
 
 ```bash
 pg_ctl -D $PREFIX/var/lib/postgresql stop
@@ -153,12 +175,12 @@ sqlite3 --version && psql --version        # version numbers for both clients
 pg_ctl -D $PREFIX/var/lib/postgresql status # reports whether the server runs
 ```
 
-The end-to-end PostgreSQL check is: start the server, `psql mydb`, run
-`SELECT 1;`, then `\q` and stop the server.
+End to end: start the server, `psql mydb`, `SELECT 1;`, `\q`, stop the
+server.
 
 ## Practical example
 
-A single flow that uses both engines:
+One flow that uses both engines:
 
 ```bash
 # --- SQLite ---
@@ -176,8 +198,8 @@ psql notesdb -c "SELECT * FROM notes;"
 pg_ctl -D $PREFIX/var/lib/postgresql stop
 ```
 
-Expected result: each `SELECT` prints one row containing your note.
-Exact column formatting and version banners vary by device and release.
+Each `SELECT` prints one row containing your note; exact formatting and
+version banners vary by device and release.
 
 ## Common errors
 
@@ -193,42 +215,41 @@ Exact column formatting and version banners vary by device and release.
 
 ## Troubleshooting
 
-1. PostgreSQL startup problems: run the server in the foreground
-   (`postgres -D $PREFIX/var/lib/postgresql`) — its messages are far
-   clearer than `pg_ctl`'s summary, and a successful `initdb` leaves
-   `PG_VERSION` and `base/` in the cluster directory.
-2. If `psql` connects but a table is missing you are probably in another
-   database (`\l` lists them all); if the server vanished after switching
-   apps, run the same `pg_ctl start` again — your data is on disk.
+1. **Startup problems:** run `postgres -D $PREFIX/var/lib/postgresql` in
+   the foreground — its messages are clearer than `pg_ctl`'s summary, and
+   a good `initdb` leaves `PG_VERSION` and `base/` in the cluster
+   directory.
+2. **Missing table or vanished server:** `\l` lists databases (you may be
+   in another); if Android stopped the server, run `pg_ctl start` again
+   — your data is on disk.
 
 ## Known limitations on Android
 
 - **No root, no `sudo`** — everything runs as your Termux user, so the
   data directory must be one you own (`$PREFIX/var/lib/postgresql` here).
-- **Servers die in the background.** Android 12+ aggressively stops
-  background processes: a server left running while Termux is
-  backgrounded may end with
-  `[Process completed (signal 9) - press Enter]`. Keep Termux in the
-  foreground or run `termux-wake-lock`.
-- **No boot integration** — after a reboot or force-stop you must start
-  the server again yourself.
-- **Local-only by design** — a default setup serves connections from the
-  Termux app; exposing it to other devices needs deliberate configuration
-  and is out of scope here.
-- SQLite has none of these issues: no server, no background process, so
+- **Background death.** Android 12+ aggressively stops background
+  processes: a server left running while Termux is backgrounded may end
+  with a [signal-9](../glossary.md#signal-9-and-phantom-processes) kill
+  — `[Process completed (signal 9) - press Enter]`. Keep Termux
+  foregrounded or run `termux-wake-lock`.
+- **No boot integration** — after a reboot or force-stop, start the
+  server again yourself.
+- **Local-only by default** — serving other devices needs deliberate
+  configuration and is out of scope here.
+- SQLite has none of these issues (no server, no background process), so
   it is the default choice on Android.
 
 ## Security considerations
 
 - Keep PostgreSQL **local**: do not edit `pg_hba.conf` or
-  `listen_addresses` to accept remote connections unless you fully
-  understand the risk.
-- Use passwords (`createuser --pwprompt`) even for local users, and never
-  commit them to version control.
-- Backups hold your data in clear text: keep them in the app sandbox and
-  move copies to shared storage (via `termux-setup-storage`) only
-  deliberately. SQLite files inherit their location's permissions, so
-  keep databases out of world-readable folders.
+  `listen_addresses` for remote connections unless you fully understand
+  the risk.
+- Use passwords (`createuser --pwprompt`) even for local users, and
+  never commit them to version control.
+- Backups hold data in clear text: keep them in the app sandbox and
+  move copies to shared storage (`termux-setup-storage`) only
+  deliberately; keep SQLite files out of world-readable folders — they
+  inherit their location's permissions.
 - Stop servers you are not using: less running code means less to attack
   and less battery drain.
 
@@ -241,5 +262,30 @@ Exact column formatting and version banners vary by device and release.
 - [PostgreSQL documentation](https://www.postgresql.org/docs/)
 
 ---
+
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Re-running `initdb` over a directory that holds data** → move it aside and initialise a fresh directory — `initdb` will not overwrite an existing cluster.
+> - **Backing up a live database with `cp`** → use `sqlite3 app.db ".backup backup.db"` — a plain copy can miss writes in flight.
+> - **Leaving PostgreSQL running when you finish** → `pg_ctl -D $PREFIX/var/lib/postgresql stop` — it drains battery and Android may kill it anyway.
+
+---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `pkg install sqlite` | Install SQLite |
+| `sqlite3 app.db ".backup backup.db"` | Consistent SQLite backup, safe while in use |
+| `sqlite3 inventory.db -header -column "SELECT * FROM items;"` | Run a query with formatted output |
+| `initdb $PREFIX/var/lib/postgresql` | Initialise the data directory (once) |
+| `pg_ctl -D $PREFIX/var/lib/postgresql start` | Start the PostgreSQL server |
+| `pg_ctl -D $PREFIX/var/lib/postgresql status` | Report whether the server is running |
+| `createuser --superuser --pwprompt yourUserName` | Create a superuser, prompting for a password |
+| `createdb mydb` | Create a database owned by your Termux user |
+| `psql mydb` | Open the psql prompt for `mydb` |
+| `pg_dump mydb > ~/data/mydb-backup.sql` | Logical backup while the server runs |
+| `pg_ctl -D $PREFIX/var/lib/postgresql stop` | Stop the PostgreSQL server |
 
 [← Previous guide](../08-git-and-github/README.md) | [Back to contents](../README.md) | [Next guide →](../10-networking/README.md)

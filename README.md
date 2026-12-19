@@ -24,6 +24,7 @@ A practical, beginner-friendly guide to installing, configuring, and using [Term
 - [Installation checklist](#installation-checklist)
 - [Quick start](#quick-start)
 - [Guide](#guide)
+- [Glossary](docs/glossary.md)
 - [Prerequisites](#prerequisites)
 - [Visual examples](#visual-examples)
 - [Official resources](#official-resources)
@@ -74,7 +75,11 @@ A downloadable PNG version is available at [assets/images/learning-path.png](ass
 and the editable source at [assets/learning-path.mmd](assets/learning-path.mmd).
 
 Per-level study routes are listed in the
-[documentation index](docs/README.md#suggested-path-by-experience-level).
+[documentation index](docs/README.md#suggested-path-by-experience-level):
+
+<img src="assets/images/card-beginner.svg" alt="Beginner — never used Linux before" width="26%">
+<img src="assets/images/card-developer.svg" alt="Developer — build and ship from your phone" width="26%">
+<img src="assets/images/card-advanced.svg" alt="Advanced — automation, servers, hardening" width="26%">
 
 ## Installation checklist
 
@@ -115,25 +120,28 @@ Then continue with
 
 Browse the full chapter index in [docs/README.md](docs/README.md).
 
-| # | Guide | Outcome |
-|---|---|---|
-| 1 | [Introduction](docs/01-introduction/README.md) | Understand what Termux is and how it works |
-| 2 | [Requirements and compatibility](docs/02-requirements-and-compatibility/README.md) | Check your device before installing |
-| 3 | [Installation](docs/03-installation/README.md) | Install safely from a trusted source |
-| 4 | [Initial configuration](docs/04-initial-configuration/README.md) | Configure packages and storage |
-| 5 | [Linux fundamentals](docs/05-linux-fundamentals/README.md) | Navigate and manage files |
-| 6 | [Package management](docs/06-package-management/README.md) | Install, update, and remove packages |
-| 7 | [Programming environments](docs/07-programming-environments/README.md) | Install Python, Node.js, Java, and more |
-| 8 | [Git and GitHub](docs/08-git-and-github/README.md) | Clone, commit, and push code |
-| 9 | [Databases](docs/09-databases/README.md) | Run a local database |
-| 10 | [Networking](docs/10-networking/README.md) | Diagnose networks and transfer files |
-| 11 | [Cybersecurity and responsible use](docs/11-cybersecurity/README.md) | Work safely and ethically |
-| 12 | [Storage and permissions](docs/12-storage-and-permissions/README.md) | Understand Android storage boundaries |
-| 13 | [Shell scripting](docs/13-shell-scripting/README.md) | Automate tasks with Bash |
-| 14 | [Customization](docs/14-customization/README.md) | Tune the shell and appearance |
-| 15 | [Advanced workflows](docs/15-advanced-workflows/README.md) | Combine tools into real pipelines |
-| 16 | [Maintenance and troubleshooting](docs/16-maintenance-and-troubleshooting/README.md) | Recover from common failures |
-| 17 | [Practical projects](docs/17-practical-projects/README.md) | Build complete examples |
+| # | Guide | Outcome | ⏱ |
+|---|---|---|---|
+| 📘 1 | [Introduction](docs/01-introduction/README.md) | Understand what Termux is and how it works | 3 min |
+| 📱 2 | [Requirements and compatibility](docs/02-requirements-and-compatibility/README.md) | Check your device before installing | 4 min |
+| 📥 3 | [Installation](docs/03-installation/README.md) | Install safely from a trusted source | 5 min |
+| ⚙️ 4 | [Initial configuration](docs/04-initial-configuration/README.md) | Configure packages and storage | 2 min |
+| 🐧 5 | [Linux fundamentals](docs/05-linux-fundamentals/README.md) | Navigate and manage files | 4 min |
+| 📦 6 | [Package management](docs/06-package-management/README.md) | Install, update, and remove packages | 5 min |
+| 💻 7 | [Programming environments](docs/07-programming-environments/README.md) | Install Python, Node.js, Java, and more | 4 min |
+| 🌐 8 | [Git and GitHub](docs/08-git-and-github/README.md) | Clone, commit, and push code | 1 min |
+| 🗄️ 9 | [Databases](docs/09-databases/README.md) | Run a local database | 6 min |
+| 📡 10 | [Networking](docs/10-networking/README.md) | Diagnose networks and transfer files | 7 min |
+| 🛡️ 11 | [Cybersecurity and responsible use](docs/11-cybersecurity/README.md) | Work safely and ethically | 5 min |
+| 📂 12 | [Storage and permissions](docs/12-storage-and-permissions/README.md) | Understand Android storage boundaries | 7 min |
+| 📜 13 | [Shell scripting](docs/13-shell-scripting/README.md) | Automate tasks with Bash | 7 min |
+| 🎨 14 | [Customization](docs/14-customization/README.md) | Tune the shell and appearance | 7 min |
+| 🚀 15 | [Advanced workflows](docs/15-advanced-workflows/README.md) | Combine tools into real pipelines | 8 min |
+| 🔧 16 | [Maintenance and troubleshooting](docs/16-maintenance-and-troubleshooting/README.md) | Recover from common failures | 5 min |
+| 🧰 17 | [Practical projects](docs/17-practical-projects/README.md) | Build complete examples | 2 min |
+
+Unclear where to start? Open the [glossary](docs/glossary.md) for plain-language
+definitions of every Termux and Linux term used in this guide.
 
 ## Prerequisites
 

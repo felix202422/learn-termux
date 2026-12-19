@@ -1,4 +1,13 @@
-# 5. Linux fundamentals
+# 🐧 5. Linux fundamentals
+
+> [!NOTE]
+> **⏱ 60-second summary:** This chapter teaches the command-line
+> fundamentals you will reuse in every later chapter — finding your way
+> around the filesystem, creating and manipulating files, and combining
+> commands with pipes. You learn to check where you are with `pwd` and
+> `ls`, delete things safely, and find help when you forget a command.
+> These basics make every later chapter, from package installs to
+> scripting, feel natural.
 
 ## Overview
 
@@ -42,7 +51,8 @@ After this chapter you will be able to:
 
 ## Files, permissions, and ownership
 
-Every file has permissions for you (the owner), your group, and others:
+Every file has [permissions](../glossary.md#permissions) for you (the
+owner), your group, and others:
 
 ```bash
 ls -l hello.txt     # -rw-r--r-- means: owner reads/writes, others read
@@ -51,8 +61,8 @@ chmod 600 secret.key  # owner-only read/write
 ```
 
 Inside Termux you are always your own user — there is no `sudo` and no
-root. Permissions still matter for scripts you share and for files
-created on shared storage.
+[root](../glossary.md#root). Permissions still matter for scripts you
+share and for files created on shared storage.
 
 ## Pipes and redirection
 
@@ -107,19 +117,42 @@ cp note.txt note-copy.txt && ls
 rm note-copy.txt
 ```
 
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Run the block above, then check your work:
+
+```bash
+pwd
+ls -la
+```
+
+`pwd` should name the `projects/demo` directory you just created, and
+`ls -la` should list `note.txt` before you remove the copy — if either
+comes back empty or wrong, you are in a different directory than you
+think.
+
+</details>
+
 ## Common errors
 
 | Symptom | Cause |
 |---|---|
 | `No such file or directory` | Typo in the path, or wrong directory — check with `pwd` and `ls` |
 | `Permission denied` | File lacks execute/read permission — check `ls -l` and `chmod` |
-| `command not found` | Program not installed — `pkg search` and `pkg install` |
+| `command not found` | Program not installed — [`pkg search`](../glossary.md#package-manager-pkg-and-apt) and `pkg install` |
 
 ## Troubleshooting
 
 Lost in the filesystem? `pwd` shows where you are; `cd ~` returns home.
 `history | tail -20` shows your recent commands if you need to retrace
 your steps.
+
+| ❌ Don't | ✅ Do |
+|---|---|
+| Type a long path from memory until it stops erroring | Run `pwd`, then `ls`, to see where you actually are |
+| `rm -r` a directory you half-remember | List it with `ls` first, then delete the exact path |
+| Pipe a freshly downloaded script straight into a shell | Read and save it first — you cannot undo what it executes |
 
 ## Security considerations
 
@@ -146,6 +179,34 @@ cat ~/projects/demo/docs/README.md
 - [Differences from Linux (Termux Wiki)](https://wiki.termux.dev/wiki/Differences_from_Linux)
 - [GNU coreutils manual](https://www.gnu.org/software/coreutils/manual/)
 
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Guessing where you are** → run `pwd` and `ls` first — paths are
+>   easy to get wrong in a tree you do not know yet.
+> - **Running `rm -r` on a half-remembered path** → list the directory
+>   first — there is no trash can in the shell.
+> - **Copying a command from the internet without reading it** → read
+>   and adjust it first, especially anything using `rm`, `curl` or a
+>   pipe into `sh`.
+> - **Reaching for `sudo` after `Permission denied`** → fix the file
+>   with `chmod` instead — Termux has no `sudo`.
+
 ---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `pwd` | Show the current directory |
+| `ls -la` | List files, including hidden ones, with details |
+| `cd folder` | Enter a directory (`cd ..` goes up, `cd ~` goes home) |
+| `mkdir -p ~/projects/demo` | Create a directory and any missing parents |
+| `touch file.txt` | Create an empty file |
+| `cp source destination` | Copy a file (`cp -r` for directories) |
+| `grep pattern file` | Search inside files |
+| `find . -name "*.txt"` | Find files by name |
+| `history \| tail -20` | Show your 20 most recent commands |
+| `ls > files.txt` | Save command output to a file |
 
 [← Previous guide](../04-initial-configuration/README.md) | [Back to contents](../README.md) | [Next guide →](../06-package-management/README.md)

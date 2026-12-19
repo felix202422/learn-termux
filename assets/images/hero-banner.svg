@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Learn Termux banner: a phone running a Linux terminal">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#1c2531" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowG" cx="70%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#00ff41" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="25%" cy="70%" r="55%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phoneEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00ff41"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="420" fill="#0d1117"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+  <rect width="1200" height="420" fill="url(#glowG)"/>
+  <rect width="1200" height="420" fill="url(#glowC)"/>
+
+  <!-- big prompt glyph, left -->
+  <text x="90" y="270" font-family="Consolas, 'Courier New', monospace" font-size="190" font-weight="bold" fill="#00ff41" opacity="0.85">$</text>
+  <rect x="235" y="180" width="90" height="22" rx="4" fill="#00ff41" opacity="0.85"/>
+  <text x="95" y="335" font-family="Consolas, 'Courier New', monospace" font-size="24" fill="#7d8590">linux on your android phone</text>
+
+  <!-- connection lines -->
+  <g stroke="#22d3ee" stroke-width="2" opacity="0.55" fill="none">
+    <path d="M540 120 H660"/>
+    <path d="M540 210 H660"/>
+    <path d="M540 300 H660"/>
+    <path d="M660 120 L740 170"/>
+    <path d="M660 210 L740 210"/>
+    <path d="M660 300 L740 250"/>
+  </g>
+
+  <!-- floating icons -->
+  <g>
+    <rect x="470" y="90" width="70" height="60" rx="10" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+    <path d="M486 108 h16 l6 8 h26 v22 h-48 z" fill="#d29922" opacity="0.85"/>
+
+    <rect x="470" y="180" width="70" height="60" rx="10" fill="#161b22" stroke="#8b949e" stroke-width="2"/>
+    <circle cx="505" cy="210" r="14" fill="none" stroke="#8b949e" stroke-width="4"/>
+    <circle cx="505" cy="210" r="5" fill="#8b949e"/>
+
+    <rect x="470" y="270" width="70" height="60" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="2"/>
+    <path d="M505 282 l18 8 v14 c0 12 -8 22 -18 26 c-10 -4 -18 -14 -18 -26 v-14 z" fill="#39c5cf" opacity="0.85"/>
+  </g>
+
+  <!-- penguin -->
+  <g transform="translate(660,160)">
+    <ellipse cx="40" cy="60" rx="34" ry="44" fill="#30363d"/>
+    <ellipse cx="40" cy="68" rx="22" ry="34" fill="#f0f6fc"/>
+    <circle cx="30" cy="38" r="5" fill="#f0f6fc"/>
+    <circle cx="50" cy="38" r="5" fill="#f0f6fc"/>
+    <circle cx="30" cy="38" r="2.4" fill="#0d1117"/>
+    <circle cx="50" cy="38" r="2.4" fill="#0d1117"/>
+    <path d="M34 48 l6 8 l6 -8 z" fill="#d29922"/>
+    <path d="M22 100 l-8 10 M58 100 l8 10" stroke="#d29922" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- phone -->
+  <g transform="translate(740,50)">
+    <rect x="0" y="0" width="250" height="320" rx="28" fill="#010409" stroke="url(#phoneEdge)" stroke-width="4"/>
+    <rect x="14" y="14" width="222" height="292" rx="16" fill="#0d1117"/>
+    <!-- terminal window -->
+    <rect x="26" y="34" width="198" height="200" rx="8" fill="#010409" stroke="#30363d"/>
+    <circle cx="42" cy="50" r="5" fill="#ff7b72"/>
+    <circle cx="60" cy="50" r="5" fill="#d29922"/>
+    <circle cx="78" cy="50" r="5" fill="#3fb950"/>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="15">
+      <text x="38" y="84" fill="#00ff41">$ pkg update</text>
+      <rect x="38" y="96" width="150" height="9" rx="3" fill="#238636" opacity="0.8"/>
+      <rect x="38" y="112" width="120" height="9" rx="3" fill="#1f6feb" opacity="0.7"/>
+      <text x="38" y="146" fill="#00ff41">$ python hello.py</text>
+      <rect x="38" y="158" width="160" height="9" rx="3" fill="#3fb950" opacity="0.6"/>
+      <rect x="38" y="174" width="96" height="9" rx="3" fill="#3fb950" opacity="0.4"/>
+      <text x="38" y="212" fill="#00ff41">$</text>
+      <rect x="56" y="199" width="12" height="16" fill="#00ff41" opacity="0.9"/>
+    </g>
+    <!-- nav bar -->
+    <path d="M95 268 h60 M95 284 h60" stroke="#30363d" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- floating code bracket, right -->
+  <g transform="translate(1040,120)" stroke="#00ff41" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.8">
+    <path d="M20 10 L0 40 L20 70"/>
+    <path d="M60 10 L80 40 L60 70"/>
+    <path d="M46 4 L34 76" stroke="#22d3ee"/>
+  </g>
+  <g transform="translate(1050,260)">
+    <rect x="0" y="0" width="72" height="72" rx="14" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+    <path d="M20 36 h32 M36 20 v32" stroke="#3fb950" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

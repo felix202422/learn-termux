@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Concept: backing up Termux files with tar or rsync and restoring them later">
+  <defs>
+    <pattern id="g3" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0v30" fill="none" stroke="#1c2531" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="r3" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#3fb950" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="#0d1117"/>
+  <rect width="600" height="600" fill="url(#g3)"/>
+  <rect width="600" height="600" fill="url(#r3)"/>
+
+  <!-- terminal source -->
+  <rect x="60" y="110" width="210" height="160" rx="12" fill="#010409" stroke="#30363d"/>
+  <circle cx="84" cy="136" r="6" fill="#ff7b72"/>
+  <circle cx="106" cy="136" r="6" fill="#d29922"/>
+  <circle cx="128" cy="136" r="6" fill="#3fb950"/>
+  <g font-family="Consolas, monospace" font-size="15">
+    <text x="80" y="178" fill="#00ff41">$ tar czf backup.tgz ~</text>
+    <text x="80" y="208" fill="#00ff41">$ rsync -a ~/ ~/backups/</text>
+    <text x="80" y="238" fill="#00ff41">$</text>
+    <rect x="98" y="225" width="12" height="16" fill="#00ff41"/>
+  </g>
+  <text x="165" y="300" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#7d8590">your files</text>
+
+  <!-- arrow -->
+  <line x1="280" y1="190" x2="356" y2="190" stroke="#00ff41" stroke-width="5"/>
+  <path d="M356 190 l-18 -10 v20 z" fill="#00ff41"/>
+  <text x="318" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#00ff41">copy</text>
+
+  <!-- archive box -->
+  <g transform="translate(366,110)">
+    <path d="M0 40 L110 40 L110 170 L0 170 Z" fill="#161b22" stroke="#d29922" stroke-width="3"/>
+    <path d="M0 40 L55 8 L165 8 L110 40 Z" fill="#1c2531" stroke="#d29922" stroke-width="3"/>
+    <path d="M110 40 L165 8 L165 138 L110 170 Z" fill="#0d1117" stroke="#d29922" stroke-width="3"/>
+    <rect x="44" y="76" width="52" height="60" rx="8" fill="#010409" stroke="#3fb950" stroke-width="2"/>
+    <path d="M56 76 v-12 a14 14 0 0 1 28 0 v12" fill="none" stroke="#3fb950" stroke-width="5"/>
+    <circle cx="70" cy="102" r="6" fill="#3fb950"/>
+    <rect x="67" y="106" width="6" height="14" rx="2" fill="#3fb950"/>
+  </g>
+  <text x="450" y="300" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#7d8590">archive + shield</text>
+
+  <!-- off-device storage -->
+  <g transform="translate(90,360)">
+    <rect x="0" y="0" width="140" height="90" rx="12" fill="#161b22" stroke="#39c5cf" stroke-width="3"/>
+    <path d="M30 60 a20 20 0 0 1 40 0 z" fill="#39c5cf" opacity="0.85"/>
+    <rect x="26" y="42" width="8" height="18" rx="3" fill="#39c5cf" opacity="0.85"/>
+    <rect x="66" y="32" width="8" height="28" rx="3" fill="#39c5cf" opacity="0.85"/>
+    <text x="70" y="118" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#7d8590">SD card / PC / cloud</text>
+  </g>
+
+  <!-- restore arrow loop -->
+  <path d="M250 405 C 330 360, 430 380, 470 430" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="10 8"/>
+  <path d="M470 430 l-16 -6 l4 17 z" fill="#22d3ee"/>
+  <text x="370" y="378" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#22d3ee">restore</text>
+
+  <!-- fresh install -->
+  <g transform="translate(390,440)">
+    <rect x="0" y="0" width="160" height="110" rx="14" fill="#010409" stroke="#00ff41" stroke-width="3"/>
+    <g font-family="Consolas, monospace" font-size="14">
+      <text x="18" y="38" fill="#00ff41">$ pkg install tar</text>
+      <text x="18" y="66" fill="#00ff41">$ tar xzf backup.tgz</text>
+      <rect x="18" y="80" width="10" height="14" fill="#00ff41"/>
+    </g>
+    <text x="80" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#7d8590">fresh Termux</text>
+  </g>
+
+  <text x="300" y="566" text-anchor="middle" font-family="Consolas, monospace" font-size="17" fill="#3fb950">backup often · store off the phone</text>
+</svg>

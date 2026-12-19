@@ -1,4 +1,13 @@
-# 11. Cybersecurity and responsible use
+# 🛡️ 11. Cybersecurity and responsible use
+
+> [!NOTE]
+> **⏱ 60-second summary:** This chapter sets the ethical and legal
+> boundaries for everything else in the guide: only test systems you own
+> or have explicit written permission to test. You learn what authorized
+> practice looks like, how to build an isolated lab on hardware you
+> control, and how to keep keys, tokens and personal data out of public
+> repositories. Read it before you run any security tool — these rules
+> apply everywhere else in this guide.
 
 ## Overview
 
@@ -28,9 +37,10 @@ After this chapter you will be able to:
 
 The single rule that governs everything in this chapter:
 
+> [!IMPORTANT]
 > **Only run security tools against devices, accounts, networks, and
 > applications that you own, or that you have explicit written
-> permission to test.**
+> [permission](../glossary.md#permissions) to test.**
 
 - Scanning or accessing someone else's network without permission is
   illegal in most jurisdictions, even when no damage is done.
@@ -94,8 +104,10 @@ Never publish:
 - Personal backups
 - Private `.env` files
 
-Use `.gitignore`, environment variables, and a password manager where
-appropriate. Review `git diff --cached` before every commit.
+Use `.gitignore`,
+[environment variables](../glossary.md#environment-variable), and a
+password manager where appropriate. Review `git diff --cached` before
+every commit.
 
 ## Safe practice checklist
 
@@ -103,11 +115,16 @@ appropriate. Review `git diff --cached` before every commit.
   platform.
 - Protect passwords, tokens, SSH private keys, and personal data.
 - Review scripts before executing them.
-- Keep packages updated (`pkg upgrade`).
+- Keep packages updated ([`pkg upgrade`](../glossary.md#package-manager-pkg-and-apt)).
 - Avoid downloading random scripts and piping them directly into a
   shell (`curl … | sh`).
 - Do not scan, attack, or access systems without permission.
 - Report security issues responsibly to the affected project.
+
+| ❌ Don't | ✅ Do |
+|---|---|
+| Scan a network you do not own "just to see" | Write down the scope and get permission before running any tool |
+| Commit `~/.ssh/id_ed25519` or a `.env` file | Ignore them with `.gitignore` and review `git diff --cached` first |
 
 ## Verification
 
@@ -119,6 +136,21 @@ ip addr            # confirm which network you are on
 
 Confirm the target is one you own or are authorized to test. If you
 cannot answer that question with certainty — **stop**.
+
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Run the check, then answer the authorization question in writing:
+
+```bash
+ip addr
+```
+
+Note which network the phone is on and write one sentence naming why
+you are allowed to test it — you own it, or a written scope covers it.
+If you cannot write that sentence, stop here: no scan should run.
+
+</details>
 
 ## Common errors
 

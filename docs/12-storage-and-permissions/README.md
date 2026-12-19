@@ -1,14 +1,19 @@
-# 12. Storage and permissions
+# 📂 12. Storage and permissions
+
+> [!NOTE]
+> **⏱ 60-second summary:** Android splits storage into a Termux-private
+> home (`~`) and shared storage (`/sdcard`) that other apps own; you
+> bridge them with
+> [`termux-setup-storage`](../glossary.md#storage-access-termux-setup-storage),
+> which builds the `~/storage/` shortcut links. You will move files both
+> ways, verify the permission, back up `~`, and dodge the scoped-storage
+> errors behind most "Permission denied" messages.
 
 ## Overview
 
-Android sandboxes every app, and Termux is no exception: your files live
-in a private directory that other apps cannot see, while your photos and
-downloads live in *shared storage* that Termux cannot touch until you
-grant permission. This chapter explains that boundary, the
-`termux-setup-storage` workflow, the `~/storage/` symlink layout,
-Android's scoped storage rules, practical file-transfer methods, and
-what a backup actually needs to cover.
+Android sandboxes every app: your files live in a private directory
+other apps cannot see, while photos and downloads live in *shared
+storage* that Termux cannot touch until you grant permission.
 
 ## Objectives
 
@@ -17,7 +22,8 @@ After this chapter you will be able to:
 - Explain the difference between Termux private storage and Android
   shared storage.
 - Grant and verify storage access with `termux-setup-storage`.
-- Navigate the `~/storage/` symlinks and know what each one points to.
+- Navigate the `~/storage/` [symlinks](../glossary.md#symlink) and know
+  what each one points to.
 - Move files in and out of Termux by at least three different routes.
 - Back up everything that lives in `~` — and nothing that doesn't.
 - Recognize the Android limitations that cause "Permission denied".
@@ -37,38 +43,43 @@ After this chapter you will be able to:
 | Location | `~` = `/data/data/com.termux/files/home` | `/storage/emulated/0` (aka `/sdcard`) |
 | Who can see it | Only Termux (and root) | Every app with storage permission |
 | Created by | Termux installation | Android |
-| Unix permissions | Full — `chmod`, `chown` work | FUSE filesystem — `chmod`/`chown` mostly do nothing |
-| Executable? | Yes | Generally no — Android blocks executing files there |
+| Unix permissions | Full — `chmod`, `chown` work | FUSE — `chmod`/`chown` mostly do nothing |
+| Executable? | Yes | Generally no — Android blocks it |
 | Cleared when? | You clear Termux's app data | Never by Termux, but visible to file managers |
 
-Everything you install, configure, and script belongs in `~`. Shared
-storage is the exchange zone for files you want other apps (gallery,
-file manager, your PC) to see.
+Everything you install, configure, and script belongs in `~`; shared
+storage is the exchange zone for files other apps should see. The two
+worlds and the shortcut folder connect like this:
+
+```mermaid
+flowchart TD
+    A["Android device"] --> B["Termux sandbox<br/>$HOME and $PREFIX"]
+    A --> C["Shared storage<br/>photos, downloads, music"]
+    B -->|"termux-setup-storage"| D["~/storage/shared<br/>shortcut folder"]
+    D <--> C
+```
 
 ### Permission flow
 
-Storage access is **not** granted at install time. You must run
-`termux-setup-storage`, which requests the Android storage permission
-(tap **Allow**), creates an app-private folder on external storage if
-an SD card exists, and creates `$HOME/storage` of symlinks into shared
-storage. The official wiki notes the permission does **not** grant
-write access to an external SD card or USB drives — those need extra
-handling.
+Storage access is **not** granted at install time. Run
+`termux-setup-storage`, tap **Allow**: it requests the permission,
+creates an app-private folder on external storage if an SD card
+exists, and builds `$HOME/storage` of symlinks into shared storage.
+The wiki notes this does **not** grant write access to external SD
+cards or USB drives — those need extra handling.
 
 ### Scoped storage (Android 10+)
 
 Android 10 introduced *scoped storage*: apps no longer get a blanket
 "all files" view of `/sdcard`. Termux holds the legacy/managed
-permission so its symlinks keep working, but practical consequences
-remain:
+permission so its symlinks keep working, but:
 
 - `Android/data/` and `Android/obb/` are **not accessible** without root.
-- Some device OEMs restrict this further — results vary by device and
-  Android version.
+- Some OEMs restrict this further — results vary by device.
 - Files appear through a FUSE layer, so `chmod`/`chown` report
   `Operation not permitted`.
-- Newly saved files may take a moment to appear in gallery apps until
-  Android's media scanner indexes them.
+- New files may take a moment to show up in gallery apps until the
+  media scanner indexes them.
 
 ## Procedure
 
@@ -78,9 +89,9 @@ remain:
 termux-setup-storage     # requests permission and builds ~/storage
 ```
 
-Tap **Allow** on the Android dialog. If `~/storage` already exists, the
-command asks whether to wipe it — safe to confirm, it only rebuilds the
-symlinks; your files are not deleted.
+Tap **Allow**. If `~/storage` already exists the command asks whether
+to wipe it — safe to confirm; it only rebuilds the symlinks, never your
+files.
 
 ### 2. Inspect the symlink layout
 
@@ -88,8 +99,8 @@ symlinks; your files are not deleted.
 ls -la ~/storage          # list the links and their targets
 ```
 
-The set of links depends on your Termux version and device. The
-official wiki documents:
+The links depend on your Termux version and device; the official wiki
+documents:
 
 | Link | Points to | Contents |
 |---|---|---|
@@ -101,10 +112,21 @@ official wiki documents:
 | `~/storage/movies` | `/storage/emulated/0/Movies` | Videos |
 | `~/storage/external-1` | Termux-private folder on the SD card | Only if external storage exists |
 
-Newer Termux builds also add `documents`, `podcasts`, `audiobooks`,
-`media-N`, and `external-N` links — check `ls ~/storage` on your device
-rather than assuming. SD cards otherwise appear as `/storage/XXXX-XXXX/`
-and are generally readable but not freely writable.
+Newer builds add `documents`, `podcasts`, `audiobooks`, `media-N`, and
+`external-N` too — check `ls ~/storage` rather than assuming. SD cards
+otherwise appear as `/storage/XXXX-XXXX/`, readable but not freely
+writable.
+
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Run `ls -la ~/storage` and match each link against the table above,
+then `cd ~/storage/shared` and `ls | head` to browse shared storage
+from inside the sandbox. Expect your link set to match your Termux
+version — extra links such as `documents` are normal, and a missing
+`external-1` just means no SD card.
+
+</details>
 
 ### 3. Move files in and out
 
@@ -124,6 +146,11 @@ cd ~/storage/dcim                        # camera roll
 
 Never store working scripts or executables in `~/storage` — copy them
 into `~/` first and `chmod +x` there.
+
+| ❌ Don't | ✅ Do |
+|---|---|
+| Edit files in `/sdcard` and expect `chmod`/`chown` to work | Work in `~/` and copy out to `~/storage/shared` — FUSE ignores Unix permissions |
+| Run scripts straight from `~/storage` | Copy to `~/` and `chmod +x` there — Android blocks executing shared-storage files |
 
 ### 4. Other transfer routes
 
@@ -159,10 +186,9 @@ tar czf storage/backups/termux-home-$(date +%F).tar.gz \
 tar tzf storage/backups/termux-home-*.tar.gz | head   # list contents to verify
 ```
 
-Restore on a fresh install with
-`tar xzf <archive> -C "$HOME"` (run it from `~`), then
-`pkg install $(cat pkglist.txt)` for the packages (names may need
-adjustment on a new device).
+Restore with `tar xzf <archive> -C "$HOME"` (from `~`), then
+`pkg install $(cat pkglist.txt)` (names may need adjustment on a new
+device).
 
 ## Verification
 
@@ -173,9 +199,8 @@ touch ~/storage/downloads/.probe  # you can WRITE to shared storage
 rm ~/storage/downloads/.probe     # clean up the probe file
 ```
 
-If the probe file is created and removed without errors, permission is
-granted; if `~/storage` is missing or empty, re-run
-`termux-setup-storage`.
+A probe file created and removed cleanly means permission is granted;
+a missing or empty `~/storage` means re-run `termux-setup-storage`.
 
 ## Practical example
 
@@ -191,45 +216,45 @@ rm ~/restored.txt ~/report.txt                         # tidy up
 ```
 
 `diff` printing nothing (plus your own `echo`) confirms the file
-survived the trip byte-for-byte.
+survived byte-for-byte.
 
 ## Common errors
 
 | Symptom | Cause and fix |
 |---|---|
 | `ls: ~/storage: No such file or directory` | Permission never granted — run `termux-setup-storage` and tap Allow |
-| `Permission denied` on `~/storage/...` even after granting | Known Android 11+ quirk — revoke the storage permission in Android Settings → Apps → Termux → Permissions, grant it again, re-run `termux-setup-storage` |
-| `Operation not permitted` for `chmod`/`chown` on shared storage | FUSE filesystem does not support them — work in `~` and copy out |
-| File missing from gallery/file manager | Media not indexed yet — wait, or rescan; `termux-media-scan <file>` exists if `termux-api` is installed |
-| Cannot read `Android/data` | Blocked by scoped storage for all apps without root — expected behavior |
-| "Do not clear app data" warnings | Clearing Termux's data in Android Settings deletes `~` **and** `~/storage/external-1` contents |
+| `Permission denied` on `~/storage/...` after granting | Android 11+ quirk — revoke the storage permission in Settings → Apps → Termux → Permissions, grant again, re-run `termux-setup-storage` |
+| `Operation not permitted` for `chmod`/`chown` on shared storage | FUSE does not support them — work in `~` and copy out |
+| File missing from gallery/file manager | Not indexed yet — wait or rescan; `termux-media-scan <file>` exists if `termux-api` is installed |
+| Cannot read `Android/data` | Blocked by scoped storage without root — expected behavior |
+| "Do not clear app data" warnings | Clearing Termux's data deletes `~` **and** `~/storage/external-1` contents |
 
 ## Troubleshooting
 
 1. Re-run `termux-setup-storage` — it rebuilds links safely.
-2. Still stuck: Android Settings → Apps → Termux → Permissions →
-   revoke **Storage**, grant it again (documented workaround for the
-   Android 11 permission bug), then re-run `termux-setup-storage`.
-3. Check you are not in a stale shell: `echo $HOME` must print
-   `/data/data/com.termux/files/home`.
-4. Files on shared storage won't execute? Copy to `~/` first — Android
-   blocks execution from shared storage. No `~/storage/external-*`?
-   Your device has no removable storage — normal.
+2. Still stuck: Settings → Apps → Termux → Permissions → revoke
+   **Storage**, grant again (the documented Android 11 workaround),
+   then re-run `termux-setup-storage`.
+3. `echo $HOME` must print `/data/data/com.termux/files/home` — a
+   stale [shell](../glossary.md#shell) shows an old path.
+4. Shared-storage files won't execute? Copy to `~/` first. No
+   `~/storage/external-*`? No removable storage — normal.
 
 ## Security considerations
 
-- Granting storage permission exposes **your entire shared storage**
+- Granting storage permission exposes **all your shared storage**
   (photos, downloads, documents) to anything you run in Termux —
-  including scripts you did not write. Revoke the permission in Android
-  Settings when you don't need it.
+  including scripts you did not write. Revoke it in Android Settings
+  when you don't need it.
 - Do not leave an HTTP server running unattended; anyone on the network
   can read what it serves.
 - Backups in `~/storage/backups` are readable by other apps — keep
-  sensitive data out of shared storage, or encrypt the archive
+  sensitive data out of shared storage or encrypt the archive
   (`pkg install openssl` offers `openssl enc`).
 - Clearing Termux app data is destructive: `~` and app-private external
   folders are wiped.
 
+> [!NOTE]
 > These commands were verified against official Termux documentation,
 > not tested on a physical Android device in this documentation build.
 
@@ -240,6 +265,36 @@ survived the trip byte-for-byte.
 - [termux/termux-app](https://github.com/termux/termux-app)
 - [Termux project](https://termux.dev/)
 
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Assuming Termux can write anywhere on `/sdcard`** → run
+>   `termux-setup-storage` and tap Allow first — access is never
+>   granted at install time.
+> - **Running `chmod`/`chown` on `~/storage/...`** → work in `~` and
+>   copy out — shared storage is FUSE and ignores Unix permissions.
+> - **Leaving scripts in `~/storage`** → copy to `~/` and `chmod +x`
+>   there — Android blocks executing shared-storage files.
+> - **Clearing app data to free space** → back up `~` first — it also
+>   wipes `~/storage/external-1`.
+
 ---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `termux-setup-storage` | Request storage permission and (re)build `~/storage` |
+| `ls -la ~/storage` | List the shortcut links and their targets |
+| `cd ~/storage/shared` | Open the root of shared storage |
+| `cp ~/hello.txt ~/storage/downloads/` | Copy a file out where other apps can see it |
+| `cp ~/storage/downloads/hello.txt ~/` | Copy a file back into `~` |
+| `cmp ~/hello.txt ~/hello-copy.txt` | Compare files; silence means identical |
+| `touch ~/storage/downloads/.probe` | Probe whether shared storage is writable |
+| `termux-storage-get picked.txt` | Pick any file via the Android file picker |
+| `pkg list-installed > ~/pkglist.txt` | Record installed packages for reinstall |
+| `tar czf storage/backups/termux-home-$(date +%F).tar.gz --exclude=./storage .` | Archive `~` to shared storage |
+| `tar xzf <archive> -C "$HOME"` | Restore a home-directory backup |
+| `termux-media-scan <file>` | Rescan a file so gallery apps index it |
 
 [← Previous guide](../11-cybersecurity/README.md) | [Back to contents](../README.md) | [Next guide →](../13-shell-scripting/README.md)

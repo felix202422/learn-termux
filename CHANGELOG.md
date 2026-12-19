@@ -10,6 +10,24 @@ for releases of the guide.
 
 ### Added
 
+- Visual pass across all 17 chapters: GitHub alert callouts
+  (`> [!TIP/WARNING/NOTE/IMPORTANT]`), a 60-second summary box at the
+  top of each chapter, a "Common mistakes" warning block per chapter,
+  and a per-chapter quick-reference cheat-sheet table.
+- Emoji chapter markers and ⏱ estimated reading times in the README
+  and documentation index tables.
+- `docs/glossary.md` with plain-language definitions and anchors for
+  every Termux/Linux term, linked inline from first use in each chapter.
+- Hand-drawn SVG artwork in `assets/images/`: hero banner, three
+  concept illustrations (what Termux is, storage, backup), and three
+  level cards (beginner/developer/advanced).
+- Four rendered learning-track posters (PNG/JPEG) for the suggested
+  experience-level paths in `docs/README.md`.
+- Five new Mermaid diagrams: package flow, network diagnosis, storage
+  layout, backup flow, and a troubleshooting decision tree.
+- Collapsible `<details>` sections for long examples in dense chapters.
+- ❌/✅ comparison tables where common wrong approaches are contrasted
+  with recommended ones.
 - Documentation index (`docs/README.md`) with per-level study routes.
 - New chapters: introduction, requirements and compatibility, package
   management, databases, networking, shell scripting, customization,
@@ -23,6 +41,9 @@ for releases of the guide.
 
 ### Changed
 
+- Simplified the densest chapters (databases, networking, storage and
+  permissions, shell scripting, customization) by ~20% while preserving
+  all commands, warnings, and links.
 - Restructured `docs/` from eight flat files into 17 numbered chapter
   directories (existing content preserved via `git mv`).
 - Rewritten installation chapter: distribution-channel comparison,

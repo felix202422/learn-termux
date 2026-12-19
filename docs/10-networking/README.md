@@ -1,12 +1,18 @@
-# 10. Networking
+# 📡 10. Networking
+
+> [!NOTE]
+> **⏱ 60-second summary:** You will learn to read IP addresses, verify
+> connectivity, query DNS, fetch data with `curl`/`wget`, connect over
+> SSH and move files, then diagnose failures layer by layer — turning a
+> phone into a network troubleshooting workstation. The chapter also
+> states the legal rules that apply before you run any scanner.
 
 ## Overview
 
 Termux turns an Android phone into a capable network troubleshooting
-workstation. This chapter covers the practical essentials: reading IP
-addresses, checking connectivity, querying DNS, fetching data with
-`curl`/`wget`, SSH and file transfer, diagnostics, and an authorized,
-lab-only introduction to `nmap`.
+workstation. This chapter covers the practical essentials: IP
+addresses, connectivity, DNS, HTTP clients, SSH and file transfer,
+diagnostics, and an authorized, lab-only introduction to `nmap`.
 
 ## Objectives
 
@@ -40,12 +46,11 @@ versus the **host**:
 | `/24` | 255.255.255.0 | 254 usable hosts — the common home/office LAN |
 | `/30` | 255.255.255.252 | 2 hosts — point-to-point link |
 
-Private (non-routable) ranges: `10.0.0.0/8` and `172.16.0.0/12` in
-large networks, `192.168.0.0/16` in homes and offices
-(`192.168.1.0/24` is typical). Your phone gets a private address from
-your router; the router performs NAT so many devices share one public
-address — which is why you can browse but cannot be reached from
-outside without port forwarding.
+- Private (non-routable) ranges: `10.0.0.0/8` and `172.16.0.0/12` in
+  large networks, `192.168.0.0/16` at home (`192.168.1.0/24` is typical).
+- Your phone gets a private address from your router; the router does
+  NAT so many devices share one public address — which is why you can
+  browse but cannot be reached from outside without port forwarding.
 
 ### DNS and ports
 
@@ -98,6 +103,11 @@ install, but on Android 10+ they may print `Permission denied` reading
 `/proc/net/*` or show incomplete data — `ip` uses the kernel netlink
 API and is the reliable choice.
 
+| ❌ Don't | ✅ Do |
+|---|---|
+| `ifconfig` / `netstat -rn` on Android 10+ — may hit `Permission denied` on `/proc/net` | `ip addr` / `ip route` — netlink API, reliable on modern Android |
+| Assume `ping` failure means "no internet" | Confirm with `curl -Is https://example.com` — ICMP may just be blocked |
+
 ### 4. DNS lookups
 
 ```bash
@@ -136,7 +146,8 @@ cat ~/.ssh/id_ed25519.pub | ssh user@example.com \
 
 After the key is installed you log in without a password; use
 `ssh -p PORT` for non-standard ports. Termux can also **run** an
-`sshd` server for incoming connections (port `8022`) — covered in
+[sshd](../glossary.md#sshd) server for incoming connections (port
+`8022`) — covered in
 [Advanced workflows](../15-advanced-workflows/README.md).
 
 ### 7. File transfer with scp and sftp
@@ -163,6 +174,7 @@ administer.
 
 ### 9. nmap — authorized lab use only
 
+> [!IMPORTANT]
 > **Legal/authorization requirement.** Scanning systems you do not own
 > or lack explicit, documented permission to test is illegal in most
 > jurisdictions and violates this repository's
@@ -215,6 +227,24 @@ Save as `~/scripts/netcheck.sh`, run `bash ~/scripts/netcheck.sh`, and
 whichever section fails narrows the problem to routing, DNS, or the
 application layer.
 
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Put the script in `~/scripts/netcheck.sh` and run it:
+
+```bash
+mkdir -p ~/scripts
+# paste the script into ~/scripts/netcheck.sh
+bash ~/scripts/netcheck.sh
+```
+
+Expect three sections: the gateway line shows your `default via …` route,
+the DNS section prints the resolved addresses for `example.com`, and the
+HTTP section reports a status code and total time. If any section prints
+its `FAILED` message instead, that is the layer to fix first.
+
+</details>
+
 ## Common errors
 
 | Symptom | Cause and fix |
@@ -230,10 +260,22 @@ application layer.
 1. **Layer by layer:** gateway (`ip route`) → DNS (`dig`) → HTTP
    (`curl`) → application; fix the first failing layer. If an IP works
    but a name fails, the problem is DNS.
-2. **Repo problems:** `termux-change-repo`
+2. **[Repo](../glossary.md#package-repository-repo) problems:**
+   `termux-change-repo`
    ([Package management](../06-package-management/README.md)).
    **SSH hangs:** correct port, same network, server running; test with
    `nc -vz host port` (`pkg install netcat-openbsd`).
+
+When a host will not answer, this flow shows where to look next:
+
+```mermaid
+flowchart TD
+    A["Host unreachable"] --> B{"ping works?"}
+    B -->|"Yes"| C["Connection is fine<br/>check DNS or the service"]
+    B -->|"No"| D{"tracepath shows<br/>where it stops"}
+    D -->|"Stops near you"| E["Local network issue<br/>Wi-Fi, VPN, hotspot"]
+    D -->|"Reaches the host"| F["Host or network<br/>is blocking the traffic"]
+```
 
 ## Security considerations
 
@@ -244,6 +286,7 @@ application layer.
 - Run scanners only against systems you own or are authorized to test;
   treat fetched data as untrusted and verify checksums.
 
+> [!NOTE]
 > These commands were verified against official Termux documentation,
 > not tested on a physical Android device in this documentation build.
 
@@ -257,5 +300,31 @@ application layer.
 - [Nmap reference guide](https://nmap.org/book/man.html)
 
 ---
+
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Disabling `StrictHostKeyChecking` to silence an SSH warning** → fix the host key instead — that check is what proves the server is who it claims to be.
+> - **Treating `ping` failure as "no network"** → confirm with `curl -Is https://example.com` — many devices and networks block ICMP while HTTP works.
+> - **Reaching for `ifconfig` on Android 10+** → use `ip addr` — the legacy tools read `/proc/net` and are often denied.
+> - **Running nmap against a network you do not own** → scan only your own devices or a written engagement scope — unauthorized scanning is illegal in most jurisdictions.
+
+---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `ping -c 4 8.8.8.8` | Test raw connectivity with 4 packets |
+| `ip addr` | List interfaces and their addresses |
+| `ip route` | Show the routing table and default gateway |
+| `dig example.com A +short` | Print just the IPv4 answer for a name |
+| `curl -sI https://example.com` | Fetch headers only (HEAD request) |
+| `wget -c https://example.com/file.zip` | Resumable download |
+| `ssh user@example.com` | SSH in as `user` on the default port |
+| `scp report.txt user@example.com:~/` | Upload one file |
+| `ss -tln` | List TCP sockets currently listening |
+| `traceroute -n example.com` | Trace the path packets take, no DNS |
+| `nmap -sn 192.168.1.0/24` | Discover live hosts on your own network |
 
 [← Previous guide](../09-databases/README.md) | [Back to contents](../README.md) | [Next guide →](../11-cybersecurity/README.md)

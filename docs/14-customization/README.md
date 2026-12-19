@@ -1,13 +1,21 @@
-# 14. Customization
+# 🎨 14. Customization
+
+> [!NOTE]
+> **⏱ 60-second summary:** Termux is your terminal — this chapter shows
+> how to make it yours: prompt, aliases and `PATH` in `~/.bashrc`, the
+> extra-keys row and fullscreen in `termux.properties`, colors and fonts
+> via Termux:Styling, optional Zsh with Oh My Zsh, and home-screen
+> shortcuts with Termux:Widget. You will finish by keeping every config
+> in a dotfiles git repo — without leaking secrets.
 
 ## Overview
 
 Termux is your terminal — make it yours. This chapter covers the layers
-of customization, from shell behavior (`~/.bashrc`) to the app itself
-(`~/.termux/termux.properties`), colors and fonts via the official
-Termux:Styling add-on, an optional Zsh + Oh My Zsh setup, home-screen
-shortcuts with Termux:Widget, and how to keep all of it in a dotfiles
-repository without leaking secrets.
+of customization, from [shell](../glossary.md#shell) behavior
+(`~/.bashrc`) to the app itself (`~/.termux/termux.properties`), colors
+and fonts via the official Termux:Styling add-on, an optional Zsh + Oh
+My Zsh setup, home-screen shortcuts with Termux:Widget, and how to keep
+all of it in a dotfiles repository without leaking secrets.
 
 ## Objectives
 
@@ -78,6 +86,20 @@ source ~/.bashrc      # apply in the current session
 
 Termux ships sensible defaults — keep them and add your changes below,
 so an upgrade doesn't fight your edits.
+
+| ❌ Don't | ✅ Do |
+|---|---|
+| Edit `~/.bashrc` and assume the change applied | Run `source ~/.bashrc` or open a new session — config loads only at shell startup |
+
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Add `alias gs="git status"` to `~/.bashrc`, run `source ~/.bashrc`, then
+type `gs`. Expect `type gs` to report it is aliased, and the alias to
+disappear again if you delete the line and reload — nothing else in
+your setup should change.
+
+</details>
 
 ### 2. The extra-keys row, fullscreen, and bell
 
@@ -175,8 +197,8 @@ git remote add origin git@github.com:you/dotfiles.git
 git push -u origin main
 ```
 
-Link them back into place with symlinks so the repo stays the source of
-truth:
+Link them back into place with [symlinks](../glossary.md#symlink) so
+the repo stays the source of truth:
 
 ```bash
 ln -sf ~/dotfiles/.bashrc ~/.bashrc
@@ -245,6 +267,7 @@ both by editing the same two files.
 - Custom prompts or themes installed via `curl | sh` run arbitrary
   code; prefer cloning a repository and reading the installer first.
 
+> [!NOTE]
 > These commands were verified against official Termux documentation,
 > not tested on a physical Android device in this documentation build.
 
@@ -257,6 +280,37 @@ both by editing the same two files.
 - [termux/termux-tools (`termux-reload-settings`)](https://github.com/termux/termux-tools)
 - [Oh My Zsh](https://ohmyz.sh/)
 
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Editing `~/.bashrc` without reloading** → run `source ~/.bashrc`
+>   — config files load only at shell startup.
+> - **Typos or wrong casing in `termux.properties`** → check exact
+>   property names against the wiki, then `termux-reload-settings` —
+>   names are case-sensitive and silently ignored otherwise.
+> - **Mixing add-on and Termux sources** → install both from the same
+>   store — mismatched signatures stop Styling/Widget from working.
+> - **Committing secrets with your dotfiles** → audit with
+>   `git diff --cached` first — public repos are read by everyone.
+> - **Expecting Termux:Widget to run things on a timer** → use
+>   `termux-job-scheduler` — the widget is a launcher, not a scheduler.
+
 ---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `source ~/.bashrc` | Reload shell config in the current session |
+| `nano ~/.bashrc` | Edit prompt, aliases, functions, `PATH` |
+| `nano ~/.termux/termux.properties` | Edit the app's extra-keys, fullscreen, bell |
+| `termux-reload-settings` | Apply `termux.properties` without restarting Termux |
+| `type ll` | Confirm an alias resolves |
+| `pkg install zsh git curl` | Install Zsh and the Oh My Zsh prerequisites |
+| `chsh -s zsh` | Make Zsh the default shell (`chsh -s bash` to revert) |
+| `mkdir -p ~/.shortcuts/tasks` | Create Termux:Widget shortcut folders |
+| `chmod +x ~/.shortcuts/backup-now` | Make a shortcut script visible to the widget |
+| `ln -sf ~/dotfiles/.bashrc ~/.bashrc` | Link a tracked dotfile back into place |
+| `git diff --cached` | Audit staged changes before pushing dotfiles |
 
 [← Previous guide](../13-shell-scripting/README.md) | [Back to contents](../README.md) | [Next guide →](../15-advanced-workflows/README.md)

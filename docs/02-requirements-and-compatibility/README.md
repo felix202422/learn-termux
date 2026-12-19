@@ -1,8 +1,15 @@
-# 2. Requirements and compatibility
+# 📱 2. Requirements and compatibility
+
+> [!NOTE]
+> **⏱ 60-second summary:** This chapter teaches you to check your
+> Android version and CPU type before installing, classify your device
+> as supported or unsupported, and understand Android limits — like
+> phantom-process killing — that affect Termux. Checking first saves you
+> from installing a build that cannot work on your phone.
 
 ## Overview
 
-Termux has specific Android version and CPU architecture requirements, and
+Termux has specific Android version and CPU [architecture](../glossary.md#android-architecture-arm64-arm-x86_64) requirements, and
 Android itself limits what any terminal app can do. Check this chapter
 before installing so you can separate *supported*, *recommended*, and
 *unsupported* configurations.
@@ -34,6 +41,7 @@ After this chapter you will be able to:
 Sources: [termux-app README](https://github.com/termux/termux-app) —
 support for Android 5 and 6 was dropped for packages on 2020-01-01.
 
+> [!WARNING]
 > **Do not treat any list here as a device guarantee.** Compatibility
 > also depends on your manufacturer's battery and process-management
 > policies. The checks below are the ones you can perform yourself.
@@ -59,7 +67,7 @@ Run this inside Termux after installing, or check **Settings → About
 phone → Processor** before installing. Most modern phones report
 `aarch64`.
 
-A *universal* APK (the only kind F-Droid publishes) works on all of
+A *universal* APK (the only kind [F-Droid](../glossary.md#f-droid-and-github-releases) publishes) works on all of
 these architectures at the cost of a larger download.
 
 ### Minimum and recommended requirements
@@ -71,6 +79,11 @@ these architectures at the cost of a larger download.
 | Free storage | Enough for the APK plus packages (~200 MB to start) | Several GB if you plan to compile code or store projects |
 | Network | Any working internet connection for package downloads | Stable connection; mirrors can fail during maintenance |
 
+| ❌ Don't | ✅ Do |
+|---|---|
+| Install Termux on Android 5/6 and expect package updates | Use Android 7.0 or newer — that is the official minimum for current releases |
+| Grab any APK that looks right | Match the APK to your CPU type (check `uname -m` or Settings → About phone first) |
+
 ### Known Android limitations
 
 1. **Phantom-process killing (Android 12+).** Android kills background
@@ -81,7 +94,7 @@ these architectures at the cost of a larger download.
 2. **Battery optimization.** Some manufacturers additionally restrict
    background activity; see [dontkillmyapp.com](https://dontkillmyapp.com/)
    for device-specific settings.
-3. **No real root or system-wide access** by default. Termux operates
+3. **No real [root](../glossary.md#root) or system-wide access** by default. Termux operates
    inside its app sandbox.
 4. **No `sudo`.** You are already an unprivileged user inside the app;
    running `apt` as root is restricted to protect Android's `/data`
@@ -116,6 +129,27 @@ uname -m    # architecture
 Both commands should succeed and print information matching what you
 recorded above.
 
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Check your device two ways — before and after installing:
+
+1. On the phone: **Settings → About phone** — note the Android version
+   (must be 7.0 or higher) and the processor information.
+2. Inside Termux:
+
+```bash
+uname -m
+uname -r
+```
+
+You should see your architecture (most modern phones report
+`aarch64`) and a kernel release string. If `uname -m` disagrees with
+what Settings reports, download the APK variant that matches the
+actual value.
+
+</details>
+
 ## Common errors
 
 | Symptom | Likely cause |
@@ -137,5 +171,25 @@ recorded above.
 - [dontkillmyapp.com](https://dontkillmyapp.com/)
 
 ---
+
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Installing on Android 5 or 6 and expecting package updates** → use Android 7.0+ instead — package support for 5/6 was dropped on 2020-01-01.
+> - **Downloading an APK that does not match your CPU type** → check `uname -m` (or Settings → About phone) first — a mismatched APK fails to install.
+> - **Assuming the compatibility tables guarantee your device** → still check the manufacturer's battery settings — OEM process management varies and can kill Termux jobs.
+> - **Reaching for `sudo` when something is restricted** → you are already an unprivileged user inside the app — Termux has no `sudo` by design.
+
+---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `uname -m` | print your device's CPU architecture |
+| `uname -r` | print the kernel release |
+| `pkg` | Termux package command — fails if the app build or source mix is wrong |
+| `apt` | underlying package tool; cannot be run as root inside Termux |
+| `sudo` | not available in Termux — there is nothing to escalate to |
 
 [← Previous guide](../01-introduction/README.md) | [Back to contents](../README.md) | [Next guide →](../03-installation/README.md)

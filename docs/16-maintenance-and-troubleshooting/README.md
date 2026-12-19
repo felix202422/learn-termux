@@ -1,9 +1,28 @@
-# 16. Maintenance and troubleshooting
+# 🔧 16. Maintenance and troubleshooting
+
+> [!NOTE]
+> **⏱ 60-second summary:** You will learn how to keep a Termux
+> installation healthy — regular updates, disk cleanup, backups that
+> survive an uninstall, and restores — plus fixes for the errors that
+> come up most often. It also covers the Android behaviour that kills
+> long-running jobs and when a clean reinstall is the right answer.
 
 ## Overview
 
 This chapter covers keeping a Termux installation healthy: updates,
 backups, recovery, and fixes for the problems that occur most often.
+When something stops working, this flow picks the right fix:
+
+```mermaid
+flowchart TD
+    A["Something stopped working"] --> B{"pkg update fails?"}
+    B -->|"Yes"| C["Run termux-change-repo<br/>then retry"]
+    B -->|"No"| D{"Command not found?"}
+    D -->|"Yes"| E["Install it with pkg<br/>or check your PATH"]
+    D -->|"No"| F{"Dies immediately<br/>or gets killed?"}
+    F -->|"Yes"| G["Android 12+ phantom kill<br/>use termux-wake-lock<br/>and battery settings"]
+    F -->|"No"| H["Copy the exact error into<br/>a search or the fixes below"]
+```
 
 ## Objectives
 
@@ -63,9 +82,27 @@ Notes:
 - Writing the archive to `~/storage/shared` keeps it outside the
   private directory so it survives uninstalling the app (you must have
   run `termux-setup-storage` first).
-- Excluding `./storage` avoids archiving the symlink farm (and anything
-  huge it points at).
+- Excluding `./storage` avoids archiving the
+  [symlink](../glossary.md#symlink) farm (and anything huge it points
+  at).
 - Keep copies somewhere else too — phone storage alone is not a backup.
+
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Take a backup and confirm it exists:
+
+```bash
+cd ~
+tar -czf storage/shared/termux-backup-$(date +%Y-%m-%d).tar.gz \
+  --exclude=./storage .
+ls -lh ~/storage/shared/termux-backup-*.tar.gz
+```
+
+`ls` reports one archive whose size roughly matches the contents of your
+home directory, and the `tar` run finishes without permission errors.
+
+</details>
 
 ## Restoring
 
@@ -129,8 +166,8 @@ you may see:
 [Process completed (signal 9) - press Enter]
 ```
 
-This is Android killing a background/phantom process, not a shell crash.
-Mitigations:
+This is Android killing a background/[phantom](../glossary.md#signal-9-and-phantom-processes)
+process, not a shell crash. Mitigations:
 
 - Disable battery optimization for Termux (see
   [dontkillmyapp.com](https://dontkillmyapp.com/)).
@@ -138,12 +175,17 @@ Mitigations:
 - Split heavy work into smaller steps.
 - Consider `termux-wake-lock` for legitimate long-running tasks.
 
+| ❌ Don't | ✅ Do |
+|---|---|
+| See `[Process completed (signal 9)]` and assume the shell crashed | Run `termux-wake-lock` and exempt Termux from battery optimization |
+| Install replacement APKs from mixed sources | Use one official source — mismatched signatures block updates |
+
 Background-process limits are described in
 [Requirements and compatibility](../02-requirements-and-compatibility/README.md).
 
 ### A command is missing
 
-Search the package repositories:
+Search the package [repositories](../glossary.md#package-repository-repo):
 
 ```bash
 pkg search keyword
@@ -216,5 +258,31 @@ can remove its private home directory. To reinstall:
 - [dontkillmyapp.com](https://dontkillmyapp.com/)
 
 ---
+
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Ignoring `[Process completed (signal 9)]`** → run `termux-wake-lock` and exempt Termux from battery optimization — Android kills background processes by default.
+> - **Assuming a `~` backup restores your packages** → keep `pkg list-installed` output and reinstall — packages live outside `~`.
+> - **Interrupting `pkg upgrade` once it writes** → free space and let it finish — a half-applied upgrade leaves broken packages.
+> - **Mixing F-Droid, GitHub and Play builds** → install every Termux app and add-on from one source — mismatched signatures block updates.
+
+---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `pkg update && pkg upgrade` | Refresh package lists, then apply upgrades |
+| `df -h ~` | Show free space in Termux storage |
+| `pkg autoclean` | Drop outdated `.deb` files from the cache |
+| `pkg clean` | Drop all cached `.deb` files |
+| `termux-setup-storage` | Ask Android for shared-storage access |
+| `tar -czf storage/shared/termux-backup-$(date +%Y-%m-%d).tar.gz --exclude=./storage .` | Back up your home directory outside the app sandbox |
+| `pkg list-installed > installed-packages.txt` | Save your installed-package list |
+| `termux-change-repo` | Switch to another package mirror |
+| `pkg search keyword` | Find the package that provides a command |
+| `bash --noprofile --norc` | Start a clean shell with no startup files |
+| `dpkg --configure -a` | Finish installations interrupted by a killed process |
 
 [← Previous guide](../15-advanced-workflows/README.md) | [Back to contents](../README.md) | [Next guide →](../17-practical-projects/README.md)

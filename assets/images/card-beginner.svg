@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="Beginner learning path card">
+  <defs>
+    <pattern id="bg1" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#1c2531" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="rg1" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3fb950" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" rx="24" fill="#0d1117"/>
+  <rect width="500" height="500" rx="24" fill="url(#bg1)"/>
+  <rect width="500" height="500" rx="24" fill="url(#rg1)"/>
+  <rect x="6" y="6" width="488" height="488" rx="20" fill="none" stroke="#3fb950" stroke-width="3"/>
+
+  <!-- seedling from terminal prompt -->
+  <g transform="translate(250,220)">
+    <rect x="-120" y="70" width="240" height="70" rx="12" fill="#010409" stroke="#30363d"/>
+    <text x="-96" y="116" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#3fb950">$</text>
+    <rect x="-56" y="88" width="16" height="34" rx="3" fill="#3fb950"/>
+    <!-- stem -->
+    <path d="M0 70 C 0 30, 0 10, 0 -20" stroke="#3fb950" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- leaves -->
+    <path d="M0 6 C -14 -30, -52 -46, -78 -40 C -70 -8, -34 12, 0 6 Z" fill="#3fb950" opacity="0.9"/>
+    <path d="M0 -8 C 14 -44, 52 -60, 78 -54 C 70 -22, 34 -2, 0 -8 Z" fill="#238636"/>
+    <!-- sparkles -->
+    <g fill="#f0f6fc" opacity="0.85">
+      <path d="M-96 -70 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+      <path d="M104 -96 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/>
+    </g>
+  </g>
+
+  <text x="250" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#f0f6fc" letter-spacing="6">BEGINNER</text>
+  <text x="250" y="456" text-anchor="middle" font-family="Consolas, monospace" font-size="17" fill="#7d8590">never used Linux before</text>
+</svg>

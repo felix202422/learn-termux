@@ -1,10 +1,19 @@
-# 13. Shell scripting
+# 📜 13. Shell scripting
+
+> [!NOTE]
+> **⏱ 60-second summary:** You will learn practical Bash as it actually
+> runs on Android: a Termux-specific shebang, strict mode, quoting,
+> conditionals, functions, and debugging with `bash -n` and `bash -x`.
+> You will also schedule scripts with `termux-job-scheduler` and fix the
+> CRLF line endings Windows editors leave behind — the details that make
+> the difference between a script that runs and one that fails silently.
 
 ## Overview
 
 Shell scripts turn repeated commands into one reliable, re-runnable
-program. On Android the details matter: Termux's shell lives at a
-non-standard path, Windows editors can poison files with line endings,
+program. On Android the details matter: Termux's
+[shell](../glossary.md#shell) lives at a non-standard path, Windows
+editors can poison files with line endings,
 and there is no `sudo`. This chapter teaches practical Bash in Termux —
 from a first executable file to debugging, error handling, and putting
 jobs on a schedule with Termux's official scheduler.
@@ -31,10 +40,10 @@ After this chapter you will be able to:
 
 ### What a script is
 
-A script is a text file containing commands, executed top to bottom by
-the interpreter named in its **shebang** — the first line of the file.
-In Termux that line must be the real path, because `/bin/bash` does not
-exist on Android:
+A script is a text file of commands, executed top to bottom by the
+interpreter named in its **shebang** — the first line. In Termux that
+line must be the real path, because `/bin/bash` does not exist on
+Android:
 
 ```bash
 #!/data/data/com.termux/files/usr/bin/bash
@@ -44,12 +53,16 @@ exist on Android:
 is the Termux-correct one. `#!/usr/bin/env bash` also works because
 Termux provides `/usr/bin/env`.
 
+| ❌ Don't | ✅ Do |
+|---|---|
+| Start a script with `#!/bin/bash` | Start with `#!/data/data/com.termux/files/usr/bin/bash` — Android has no `/bin/bash` |
+
 ### Exit codes and strict mode
 
 Every command exits with a status: `0` success, anything else failure.
-`$?` holds the last status. `set -euo pipefail` makes a script abort on
-the first error (`-e`), on undefined variables (`-u`), and on failures
-inside pipelines (`-o pipefail`) — the standard safety net for
+`$?` holds the last status. `set -euo pipefail` aborts on the first
+error (`-e`), on undefined variables (`-u`), and on failures inside
+pipelines (`-o pipefail`) — the standard safety net for
 non-interactive scripts.
 
 ## Procedure
@@ -77,6 +90,16 @@ chmod +x ~/scripts/hello.sh   # grant the execute bit
 ~/scripts/hello.sh            # run by path (./ needs ./ prefix)
 bash ~/scripts/hello.sh       # or invoke bash explicitly, no chmod needed
 ```
+
+<details>
+<summary>🔍 <b>Try it yourself</b></summary>
+
+Add `echo "args: $#, first: ${1:-none}"` to the script, then run it
+both as `bash ~/scripts/hello.sh one two` and, after `chmod +x`, as
+`~/scripts/hello.sh one two`. Expect identical output both ways, and
+`echo $?` to report `0` after each run.
+
+</details>
 
 ### 2. Variables and quoting
 
@@ -264,8 +287,10 @@ Schedule it with `termux-job-scheduler` once it behaves.
 - Keep `set -euo pipefail` in scripts that do real work; silent
   failures are how backups quietly stop backing up.
 - Do not embed passwords or tokens in scripts you sync to git — use
-  environment variables and keep them out of the repository.
+  [environment variables](../glossary.md#environment-variable) and keep
+  them out of the repository.
 
+> [!NOTE]
 > These commands were verified against official Termux documentation,
 > not tested on a physical Android device in this documentation build.
 
@@ -276,6 +301,36 @@ Schedule it with `termux-job-scheduler` once it behaves.
 - [termux/termux-api (job scheduler source)](https://github.com/termux/termux-api)
 - [termux/termux-packages](https://github.com/termux/termux-packages)
 
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Starting a script with `#!/bin/bash`** → use the full Termux path
+>   `#!/data/data/com.termux/files/usr/bin/bash` — Android has no
+>   `/bin/bash`, so the run fails with `bad interpreter`.
+> - **Running `./script.sh` without `chmod +x`** → chmod it or call
+>   `bash script.sh` — the execute bit is what makes direct runs work.
+> - **Debugging a Windows-copied file first** → run `dos2unix` first —
+>   CRLF endings make Bash misread every line.
+> - **Scheduling a script you never ran by hand** → test it manually
+>   first — timer jobs fail silently.
+
 ---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `#!/data/data/com.termux/files/usr/bin/bash` | Termux-correct shebang (`/bin/bash` does not exist) |
+| `chmod +x script.sh` | Grant the execute bit so `./script.sh` runs |
+| `bash script.sh` | Run a script explicitly, no `chmod` needed |
+| `set -euo pipefail` | Strict mode: abort on error, unset var, pipe failure |
+| `echo $?` | Show the exit status of the last command |
+| `bash -n script.sh` | Syntax check without executing |
+| `bash -x script.sh` | Trace each command as it runs |
+| `read -r -p "Continue? [y/n] " answer` | Prompt for input without mangling backslashes |
+| `dos2unix script.sh` | Convert Windows CRLF line endings to LF |
+| `pkg install termux-api` | Install the API package providing `termux-job-scheduler` |
+| `termux-job-scheduler --job-id 1 --script ~/scripts/backup.sh --period-ms 86400000 --network any` | Schedule a script every 24 h |
+| `termux-job-scheduler --pending` | List scheduled jobs |
 
 [← Previous guide](../12-storage-and-permissions/README.md) | [Back to contents](../README.md) | [Next guide →](../14-customization/README.md)

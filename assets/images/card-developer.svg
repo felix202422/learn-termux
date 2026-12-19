@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="Developer learning path card">
+  <defs>
+    <pattern id="bg2" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#1c2531" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="rg2" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" rx="24" fill="#0d1117"/>
+  <rect width="500" height="500" rx="24" fill="url(#bg2)"/>
+  <rect width="500" height="500" rx="24" fill="url(#rg2)"/>
+  <rect x="6" y="6" width="488" height="488" rx="20" fill="none" stroke="#22d3ee" stroke-width="3"/>
+
+  <!-- phone with code brackets and gears -->
+  <g transform="translate(250,215)">
+    <rect x="-70" y="-95" width="140" height="190" rx="18" fill="#010409" stroke="#22d3ee" stroke-width="4"/>
+    <rect x="-56" y="-76" width="112" height="140" rx="8" fill="#0d1117"/>
+    <g stroke="#22d3ee" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-26 -34 l-24 26 l24 26"/>
+      <path d="M26 -34 l24 26 l-24 26"/>
+    </g>
+    <path d="M12 -46 l-24 64" stroke="#00ff41" stroke-width="7" stroke-linecap="round"/>
+    <rect x="-30" y="42" width="60" height="10" rx="4" fill="#30363d"/>
+    <!-- gears -->
+    <g transform="translate(92,-72)">
+      <circle r="30" fill="#161b22" stroke="#8b949e" stroke-width="5"/>
+      <circle r="11" fill="#8b949e"/>
+      <g stroke="#8b949e" stroke-width="8" stroke-linecap="round">
+        <path d="M0 -30 v-10"/><path d="M0 30 v10"/><path d="M-30 0 h-10"/><path d="M30 0 h10"/>
+        <path d="M-21 -21 l-7 -7"/><path d="M21 21 l7 7"/><path d="M21 -21 l7 -7"/><path d="M-21 21 l-7 7"/>
+      </g>
+    </g>
+    <g transform="translate(-96,58)">
+      <circle r="22" fill="#161b22" stroke="#00ff41" stroke-width="4"/>
+      <circle r="8" fill="#00ff41"/>
+      <g stroke="#00ff41" stroke-width="6" stroke-linecap="round">
+        <path d="M0 -22 v-8"/><path d="M0 22 v8"/><path d="M-22 0 h-8"/><path d="M22 0 h8"/>
+      </g>
+    </g>
+    <!-- sparkles -->
+    <g fill="#f0f6fc" opacity="0.85">
+      <path d="M-104 -76 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+      <path d="M118 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/>
+    </g>
+  </g>
+
+  <text x="250" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="bold" fill="#f0f6fc" letter-spacing="6">DEVELOPER</text>
+  <text x="250" y="456" text-anchor="middle" font-family="Consolas, monospace" font-size="17" fill="#7d8590">build and ship from your phone</text>
+</svg>
