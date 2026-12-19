@@ -184,4 +184,28 @@ sockets in some cases) are documented in
 
 ---
 
+> [!WARNING]
+> **❌ Common mistakes**
+>
+> - **Scanning "just to see what's around you"** → confirm you own the
+>   target or hold written scope first — running the scan alone can be
+>   an offence, regardless of the result.
+> - **Piping a downloaded script straight into a shell** (`curl … | sh`)
+>   → read it first, then run it — you cannot un-run a script.
+> - **Committing a key or token "just for now"** → add it to
+>   `.gitignore` before `git add`; once pushed, rotate the credential —
+>   deleting the file later does not unshare it.
+
+---
+
+## ⌨️ Quick reference
+
+| Command | What it does |
+|---|---|
+| `pkg search <tool>` | Check whether a security tool exists in the Termux repos |
+| `ip addr` | Confirm which network the phone is on before any test |
+| `git diff --cached` | Review exactly what a commit would publish |
+| `ssh-keygen -t ed25519` | Create a key pair — keep the private key local |
+| `cat SECURITY.md` | Read this repository's responsible-reporting policy |
+
 [← Previous guide](../10-networking/README.md) | [Back to contents](../README.md) | [Next guide →](../12-storage-and-permissions/README.md)

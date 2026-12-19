@@ -10,13 +10,10 @@
 
 ## Overview
 
-Shell scripts turn repeated commands into one reliable, re-runnable
-program. On Android the details matter: Termux's
-[shell](../glossary.md#shell) lives at a non-standard path, Windows
-editors can poison files with line endings,
-and there is no `sudo`. This chapter teaches practical Bash in Termux —
-from a first executable file to debugging, error handling, and putting
-jobs on a schedule with Termux's official scheduler.
+Shell scripts turn repeated commands into one reliable program. On
+Android the details matter: Termux's [shell](../glossary.md#shell)
+lives at a non-standard path, Windows editors poison files with line
+endings, and there is no `sudo`.
 
 ## Objectives
 
@@ -40,18 +37,16 @@ After this chapter you will be able to:
 
 ### What a script is
 
-A script is a text file of commands, executed top to bottom by the
-interpreter named in its **shebang** — the first line. In Termux that
-line must be the real path, because `/bin/bash` does not exist on
-Android:
+A script is a text file of commands run top to bottom by the
+interpreter named in its **shebang** (the first line). In Termux that
+must be the real path — `/bin/bash` does not exist on Android:
 
 ```bash
 #!/data/data/com.termux/files/usr/bin/bash
 ```
 
-`$PREFIX/bin` is where Termux installs binaries, so the shebang above
-is the Termux-correct one. `#!/usr/bin/env bash` also works because
-Termux provides `/usr/bin/env`.
+`$PREFIX/bin` is where Termux installs binaries. `#!/usr/bin/env
+bash` also works — Termux provides `/usr/bin/env`.
 
 | ❌ Don't | ✅ Do |
 |---|---|
@@ -181,18 +176,17 @@ termux-job-scheduler --job-id 1 --cancel       # cancel one job
 
 Notes that matter in practice:
 
-- The **Termux:API app** must also be installed (same source as Termux —
-  F-Droid with F-Droid), otherwise the command silently does nothing.
+- The **Termux:API app** must be installed from the same source as
+  Termux, otherwise the command silently does nothing.
 - Since Android N the minimum period is **900,000 ms (15 minutes)**.
 - Jobs run under Android's rules: exact wall-clock times are not
   guaranteed, and battery/network constraints apply.
 
-A classic cron daemon is available as the optional `cronie` package
-(`pkg install cronie`, then `crontab -e` and `crond`). It only fires
-while Termux is alive, so pair it with `termux-wake-lock` and
-unrestricted battery settings — see
-[Advanced workflows](../15-advanced-workflows/README.md). For most
-readers, `termux-job-scheduler` is the more reliable choice.
+Classic cron exists as the optional `cronie` package (`pkg install
+cronie`, then `crontab -e`), but it only fires while Termux is alive —
+pair it with `termux-wake-lock`; see
+[Advanced workflows](../15-advanced-workflows/README.md).
+`termux-job-scheduler` is the more reliable choice for most readers.
 
 ### 7. Fix Windows line endings
 
@@ -247,11 +241,10 @@ done
 echo "organized $count file(s)"
 ```
 
-Save as `~/scripts/organize.sh`, `chmod +x` it, then run
-`~/scripts/organize.sh` (it defaults to `~/storage/downloads` — grant
-storage permission first, see
+Save as `~/scripts/organize.sh`, `chmod +x`, run (defaults to
+`~/storage/downloads` — grant storage permission first, see
 [Storage and permissions](../12-storage-and-permissions/README.md)).
-Schedule it with `termux-job-scheduler` once it behaves.
+Schedule it once it behaves.
 
 ## Common errors
 
@@ -268,22 +261,20 @@ Schedule it with `termux-job-scheduler` once it behaves.
 ## Troubleshooting
 
 1. Syntax first: `bash -n script.sh`.
-2. Then trace: `bash -x script.sh` — the failing line is usually the
-   last one printed.
-3. Read the exit code: `echo $?` right after the failure.
-4. Test the script manually before scheduling it; a script that fails
-   interactively will fail silently on a timer.
-5. Scripts copied from Windows: run `dos2unix` **before** debugging
-   anything else.
+2. Trace: `bash -x script.sh` — the failing line is usually the last
+   printed.
+3. Read `echo $?` right after the failure.
+4. Test manually before scheduling — a script that fails interactively
+   fails silently on a timer.
+5. Windows-copied scripts: `dos2unix` **before** anything else.
 
 ## Security considerations
 
 - **Never pipe a downloaded script straight into a shell**
   (`curl … | sh`). Fetch it, read it, then run it.
-- Quote all variable expansions to avoid word-splitting surprises that
-  can turn one filename into three arguments.
-- Validate input (`read -r`, pattern checks) before using it in paths
-  or commands.
+- Quote all variable expansions — word-splitting can turn one filename
+  into three arguments.
+- Validate input (`read -r`, pattern checks) before using it in paths.
 - Keep `set -euo pipefail` in scripts that do real work; silent
   failures are how backups quietly stop backing up.
 - Do not embed passwords or tokens in scripts you sync to git — use

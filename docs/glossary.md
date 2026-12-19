@@ -82,6 +82,13 @@ too aggressive — a common cause of Termux jobs dying on Android 12+.
 The fix is a wake lock and battery settings; see
 [Maintenance and troubleshooting](16-maintenance-and-troubleshooting/README.md).
 
+### SSH key pair (public and private)
+
+Two matching files made by `ssh-keygen`: the **private** key
+(`~/.ssh/id_ed25519`) signs you in and must never leave your device,
+while the **public** key (`.pub`) is safe to paste into services like
+GitHub — see [Git and GitHub](08-git-and-github/README.md).
+
 ### sshd
 
 The background service that lets you log in to Termux over the network

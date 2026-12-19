@@ -10,12 +10,9 @@
 
 ## Overview
 
-Termux is your terminal — make it yours. This chapter covers the layers
-of customization, from [shell](../glossary.md#shell) behavior
-(`~/.bashrc`) to the app itself (`~/.termux/termux.properties`), colors
-and fonts via the official Termux:Styling add-on, an optional Zsh + Oh
-My Zsh setup, home-screen shortcuts with Termux:Widget, and how to keep
-all of it in a dotfiles repository without leaking secrets.
+From [shell](../glossary.md#shell) behavior (`~/.bashrc`) to the app
+itself (`~/.termux/termux.properties`): prompt, keys, colors, fonts,
+optional Zsh, home-screen shortcuts, and a secret-free dotfiles repo.
 
 ## Objectives
 
@@ -94,10 +91,9 @@ so an upgrade doesn't fight your edits.
 <details>
 <summary>🔍 <b>Try it yourself</b></summary>
 
-Add `alias gs="git status"` to `~/.bashrc`, run `source ~/.bashrc`, then
-type `gs`. Expect `type gs` to report it is aliased, and the alias to
-disappear again if you delete the line and reload — nothing else in
-your setup should change.
+Add `alias gs="git status"` to `~/.bashrc`, run `source ~/.bashrc`,
+type `gs`, then `type gs` — expect it aliased. Nothing else in your
+setup should change.
 
 </details>
 
@@ -149,9 +145,8 @@ same source as your Termux app), then in Termux:
 3. Choose **CHOOSE COLOR** or **CHOOSE FONT**.
 
 Selections are written to `~/.termux/colors.properties` and
-`~/.termux/font.ttf`. Powerline-ready fonts are included. Keep the
-add-on's source identical to Termux's — mismatched signing keys mean
-the add-on cannot modify Termux's files.
+`~/.termux/font.ttf`. Keep the add-on's source identical to Termux's —
+mismatched signing keys stop it working.
 
 ### 4. Optional: Zsh with Oh My Zsh
 
@@ -161,10 +156,9 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 chsh -s zsh                      # make Zsh your default shell (from termux-tools)
 ```
 
-The installer clones Oh My Zsh to `~/.oh-my-zsh` and creates `~/.zshrc`.
-Set a theme there (`ZSH_THEME="robbyrussell"`), add plugins under
-`plugins=(...)`, then `source ~/.zshrc`. To go back:
-`chsh -s bash`. This is entirely optional — Bash works fine.
+The installer clones Oh My Zsh to `~/.oh-my-zsh` and creates `~/.zshrc`
+— set `ZSH_THEME` and `plugins=(...)` there, then `source ~/.zshrc`.
+Revert with `chsh -s bash`. Entirely optional; Bash works fine.
 
 ### 5. Home-screen shortcuts (Termux:Widget)
 
@@ -180,8 +174,8 @@ chmod +x ~/.shortcuts/backup-now  # the widget only lists executable files
 - Scripts in `~/.shortcuts/tasks/` run silently in the background
   (a toast notification shows it ran).
 
-Add the Termux widget to your home screen and your scripts appear as
-tappable entries. This is a launcher, not a scheduler — for timers use
+Add the widget to your home screen: scripts appear as tappable
+entries. A launcher, not a scheduler — timers need
 `termux-job-scheduler` ([Shell scripting](../13-shell-scripting/README.md)).
 
 ### 6. Keep dotfiles in git
@@ -228,8 +222,8 @@ source ~/.bashrc && termux-reload-settings
 gs            # should now run: git status (inside a git repo) or report "not a git repository"
 ```
 
-You have just changed shell behavior *and* app behavior, and can undo
-both by editing the same two files.
+You have changed shell *and* app behavior; undo both by editing the
+same two files.
 
 ## Common errors
 

@@ -9,9 +9,8 @@
 
 ## Overview
 
-Termux turns an Android phone into a capable network troubleshooting
-workstation. This chapter covers the practical essentials: IP
-addresses, connectivity, DNS, HTTP clients, SSH and file transfer,
+Termux turns an Android phone into a network troubleshooting
+workstation: IP addresses, connectivity, DNS, HTTP, SSH, file transfer,
 diagnostics, and an authorized, lab-only introduction to `nmap`.
 
 ## Objectives
@@ -46,20 +45,18 @@ versus the **host**:
 | `/24` | 255.255.255.0 | 254 usable hosts — the common home/office LAN |
 | `/30` | 255.255.255.252 | 2 hosts — point-to-point link |
 
-- Private (non-routable) ranges: `10.0.0.0/8` and `172.16.0.0/12` in
-  large networks, `192.168.0.0/16` at home (`192.168.1.0/24` is typical).
-- Your phone gets a private address from your router; the router does
-  NAT so many devices share one public address — which is why you can
-  browse but cannot be reached from outside without port forwarding.
+- Private ranges: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`
+  (home networks are usually `192.168.1.0/24`).
+- Your router hands out private addresses and does NAT — many devices
+  share one public address, so you can browse out but cannot be reached
+  from outside without port forwarding.
 
 ### DNS and ports
 
-DNS turns names into addresses; key record types are `A` (IPv4), `AAAA`
-(IPv6), `CNAME` (alias), `MX` (mail), and `NS` (name server). Your
-device asks a resolver (often your router, or `8.8.8.8`). Services
-listen on TCP or UDP **ports**: `22` SSH, `80` HTTP, `443` HTTPS. TCP
-is reliable and connection-oriented; DNS queries use UDP (large answers
-fall back to TCP).
+DNS turns names into addresses (`A`, `AAAA`, `CNAME`, `MX`, `NS`
+records) through a resolver — often your router, or `8.8.8.8`.
+Services listen on **ports**: `22` SSH, `80` HTTP, `443` HTTPS. DNS
+queries use UDP; large answers fall back to TCP.
 
 ## Procedure
 
@@ -71,12 +68,9 @@ pkg install iproute2 dnsutils curl wget \  # ip/ss, dig/nslookup/host, HTTP clie
   openssh net-tools traceroute            # SSH, legacy ifconfig/netstat, route tracing
 ```
 
-What ships where: `ping` is already present (a `termux-tools` wrapper
-around Android's own `/system/bin/ping`); `iproute2` provides `ip` and
-`ss`, which you should prefer on modern Android; `net-tools` provides
-the legacy `ifconfig`/`netstat`/`route`, whose output is often
-**limited on Android 10+** (see errors below). If a name is not found,
-run `pkg search <keyword>` instead of guessing.
+`ping` ships already present; prefer `iproute2`'s `ip`/`ss`. The
+legacy `net-tools` output is often **limited on Android 10+** (see
+errors below). Unknown name? Run `pkg search <keyword>`.
 
 ### 2. Check connectivity
 
@@ -98,10 +92,9 @@ ip route                # routing table; "default via …" is your gateway
 ip -4 addr show wlan0 | grep inet    # your Wi-Fi IPv4 address, one line
 ```
 
-Legacy alternatives (`ifconfig`, `route -n`, `netstat -rn`) still
-install, but on Android 10+ they may print `Permission denied` reading
-`/proc/net/*` or show incomplete data — `ip` uses the kernel netlink
-API and is the reliable choice.
+Legacy `ifconfig`/`route -n`/`netstat -rn` still install but may hit
+`Permission denied` on `/proc/net` (Android 10+) — `ip` uses the
+kernel netlink API and is the reliable choice.
 
 | ❌ Don't | ✅ Do |
 |---|---|
@@ -131,9 +124,8 @@ curl -fsSL -o release.zip -C - https://example.com/file.zip    # -f fail on HTTP
 wget -c https://example.com/file.zip                          # wget: resumable download (-c)
 ```
 
-Useful flags: `-s` silent, `-v` verbose (debugging),
-`-w '%{http_code}\n'` print just the status code, and pipe JSON into
-`jq` (`pkg install jq`) to pretty-print it.
+Useful flags: `-s` silent, `-v` verbose, `-w '%{http_code}\n'` status
+code only; `jq` (`pkg install jq`) pretty-prints JSON.
 
 ### 6. SSH client (connecting out)
 
@@ -144,10 +136,9 @@ cat ~/.ssh/id_ed25519.pub | ssh user@example.com \
   "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"   # install your public key remotely
 ```
 
-After the key is installed you log in without a password; use
+With the key installed you log in without a password; use
 `ssh -p PORT` for non-standard ports. Termux can also **run** an
-[sshd](../glossary.md#sshd) server for incoming connections (port
-`8022`) — covered in
+[sshd](../glossary.md#sshd) server (port `8022`) — see
 [Advanced workflows](../15-advanced-workflows/README.md).
 
 ### 7. File transfer with scp and sftp
@@ -167,10 +158,9 @@ traceroute -n example.com   # path packets take; -n skips DNS for speed
 tracepath example.com       # lighter alternative if traceroute lacks permissions
 ```
 
-`traceroute` needs raw sockets; on some devices it fails with
-`socket: Operation not permitted` — `tracepath` (`pkg install
-tracepath`) usually works without them. Both are for networks you
-administer.
+`traceroute` needs raw sockets and may fail with `socket: Operation
+not permitted` — `tracepath` usually works without them. Use both only
+on networks you administer.
 
 ### 9. nmap — authorized lab use only
 
@@ -204,7 +194,7 @@ ip route | grep default                 # shows your default gateway
 curl -s -o /dev/null -w '%{http_code}\n' https://example.com   # prints an HTTP status code
 ```
 
-If `which` finds everything and the status code is a number, your
+All paths under `$PREFIX/bin` plus a numeric status code means the
 networking stack is working; exact values vary by network.
 
 ## Practical example
@@ -223,8 +213,8 @@ curl -s -o /dev/null -w 'HTTP %{http_code} in %{time_total}s\n' https://example.
   || echo "HTTP FAILED"
 ```
 
-Save as `~/scripts/netcheck.sh`, run `bash ~/scripts/netcheck.sh`, and
-whichever section fails narrows the problem to routing, DNS, or the
+Save as `~/scripts/netcheck.sh`, run `bash ~/scripts/netcheck.sh` —
+the failing section narrows the problem to routing, DNS, or the
 application layer.
 
 <details>
@@ -238,10 +228,9 @@ mkdir -p ~/scripts
 bash ~/scripts/netcheck.sh
 ```
 
-Expect three sections: the gateway line shows your `default via …` route,
-the DNS section prints the resolved addresses for `example.com`, and the
-HTTP section reports a status code and total time. If any section prints
-its `FAILED` message instead, that is the layer to fix first.
+Expect three sections: gateway (`default via …`), DNS addresses for
+`example.com`, and an HTTP status code with total time. A `FAILED`
+line marks the layer to fix first.
 
 </details>
 

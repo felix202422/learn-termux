@@ -41,9 +41,10 @@ for releases of the guide.
 
 ### Changed
 
-- Simplified the densest chapters (databases, networking, storage and
-  permissions, shell scripting, customization) by ~20% while preserving
-  all commands, warnings, and links.
+- Condensed the explanatory prose of the densest chapters (databases,
+  networking, storage and permissions, shell scripting, customization)
+  — redundant explanations were merged or removed while every command,
+  table, warning, and link was preserved.
 - Restructured `docs/` from eight flat files into 17 numbered chapter
   directories (existing content preserved via `git mv`).
 - Rewritten installation chapter: distribution-channel comparison,

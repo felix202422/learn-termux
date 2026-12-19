@@ -11,9 +11,9 @@
 
 ## Overview
 
-Android sandboxes every app: your files live in a private directory
-other apps cannot see, while photos and downloads live in *shared
-storage* that Termux cannot touch until you grant permission.
+Android sandboxes every app: a private home for Termux, *shared
+storage* for photos and downloads — bridged only after you grant
+permission.
 
 ## Objectives
 
@@ -47,9 +47,9 @@ After this chapter you will be able to:
 | Executable? | Yes | Generally no — Android blocks it |
 | Cleared when? | You clear Termux's app data | Never by Termux, but visible to file managers |
 
-Everything you install, configure, and script belongs in `~`; shared
-storage is the exchange zone for files other apps should see. The two
-worlds and the shortcut folder connect like this:
+Everything you install and script belongs in `~`; shared storage is
+the exchange zone for files other apps should see. The two worlds
+connect like this:
 
 ```mermaid
 flowchart TD
@@ -59,14 +59,14 @@ flowchart TD
     D <--> C
 ```
 
+<img src="../../assets/images/illust-storage.svg" alt="Illustration: the Termux sandbox and Android shared storage connected by ~/storage symlinks created with termux-setup-storage" width="420">
+
 ### Permission flow
 
 Storage access is **not** granted at install time. Run
-`termux-setup-storage`, tap **Allow**: it requests the permission,
-creates an app-private folder on external storage if an SD card
-exists, and builds `$HOME/storage` of symlinks into shared storage.
-The wiki notes this does **not** grant write access to external SD
-cards or USB drives — those need extra handling.
+`termux-setup-storage`, tap **Allow**: it requests the permission and
+builds `$HOME/storage` of symlinks into shared storage. Per the wiki,
+it does **not** grant write access to external SD cards or USB drives.
 
 ### Scoped storage (Android 10+)
 
@@ -120,11 +120,10 @@ writable.
 <details>
 <summary>🔍 <b>Try it yourself</b></summary>
 
-Run `ls -la ~/storage` and match each link against the table above,
-then `cd ~/storage/shared` and `ls | head` to browse shared storage
-from inside the sandbox. Expect your link set to match your Termux
-version — extra links such as `documents` are normal, and a missing
-`external-1` just means no SD card.
+Run `ls -la ~/storage` and match each link against the table, then
+`cd ~/storage/shared && ls | head` to browse from inside the sandbox.
+Extra links like `documents` are normal; a missing `external-1` just
+means no SD card.
 
 </details>
 
@@ -215,8 +214,7 @@ diff ~/report.txt ~/restored.txt && echo "round trip OK"
 rm ~/restored.txt ~/report.txt                         # tidy up
 ```
 
-`diff` printing nothing (plus your own `echo`) confirms the file
-survived byte-for-byte.
+`diff` printing nothing confirms the file survived byte-for-byte.
 
 ## Common errors
 
@@ -264,6 +262,8 @@ survived byte-for-byte.
 - [Internal and external storage (Termux Wiki)](https://wiki.termux.dev/wiki/Internal_and_external_storage)
 - [termux/termux-app](https://github.com/termux/termux-app)
 - [Termux project](https://termux.dev/)
+
+---
 
 > [!WARNING]
 > **❌ Common mistakes**

@@ -40,6 +40,8 @@ Android. It runs **without [root](../glossary.md#root) access** and gives you:
 It is useful for learning command-line skills, writing code, managing
 files, connecting to remote servers, and running local development tools.
 
+<img src="../../assets/images/illust-what-is-termux.svg" alt="Illustration: a Linux terminal with a penguin inside a phone sandbox, walled off from Android apps" width="420">
+
 ### What Termux is not
 
 - It is **not a full Linux distribution**. There is no separate Linux

@@ -41,7 +41,7 @@ ssh-keygen -t ed25519 -C "your-email@example.com"
 cat ~/.ssh/id_ed25519.pub
 ```
 
-Add the public key to GitHub under **Settings → SSH and GPG keys**. Never share `~/.ssh/id_ed25519`; only the `.pub` file is public. Test the connection with:
+Add the public key to GitHub under **Settings → SSH and GPG keys**. Never share `~/.ssh/id_ed25519`; only the `.pub` file is public — see [SSH key pair](../glossary.md#ssh-key-pair-public-and-private) in the glossary. Test the connection with:
 
 ```bash
 ssh -T git@github.com

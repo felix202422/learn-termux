@@ -9,10 +9,8 @@
 
 ## Overview
 
-Two database options run on Termux: **SQLite** (one file, no server) and
-**PostgreSQL** (client/server, running locally). Both are official
-packages, both work without root, and both store structured data from
-your own projects.
+Two official, root-free engines: **SQLite** (one file, no server) and
+**PostgreSQL** (client/server, running locally on your phone).
 
 > [!NOTE]
 > **Verification note:** These commands were verified against official
@@ -61,10 +59,9 @@ pkg install sqlite
 sqlite3 --version    # prints the SQLite version, e.g. 3.x.y (varies)
 ```
 
-SQLite needs no configuration or server: `sqlite3` opens (or creates)
-the file directly. Back up with `sqlite3 app.db ".backup backup.db"` —
-consistent even while the database is in use (`cp` is safe only when
-nothing else has the file open).
+`sqlite3` opens (or creates) the file directly — no server to run.
+Back up with `sqlite3 app.db ".backup backup.db"`: consistent even
+while the database is in use.
 
 | ❌ Don't | ✅ Do |
 |---|---|
@@ -93,8 +90,8 @@ sqlite3 inventory.db "INSERT INTO items (name, qty) VALUES ('hdmi cable', 2);"
 sqlite3 inventory.db -header -column "SELECT * FROM items;"
 ```
 
-Add a row, read the table back, then query it again later: everything
-persists in the single `inventory.db` file — no server to start or stop.
+Add a row, read it back — everything persists in the single
+`inventory.db` file; no server to start or stop.
 
 </details>
 
@@ -198,8 +195,8 @@ psql notesdb -c "SELECT * FROM notes;"
 pg_ctl -D $PREFIX/var/lib/postgresql stop
 ```
 
-Each `SELECT` prints one row containing your note; exact formatting and
-version banners vary by device and release.
+Each `SELECT` prints your note; formatting and version banners vary
+by device and release.
 
 ## Common errors
 
@@ -215,13 +212,13 @@ version banners vary by device and release.
 
 ## Troubleshooting
 
-1. **Startup problems:** run `postgres -D $PREFIX/var/lib/postgresql` in
-   the foreground — its messages are clearer than `pg_ctl`'s summary, and
-   a good `initdb` leaves `PG_VERSION` and `base/` in the cluster
+1. **Startup problems:** run `postgres -D $PREFIX/var/lib/postgresql`
+   in the foreground — its messages are clearer than `pg_ctl`'s, and a
+   good `initdb` leaves `PG_VERSION` and `base/` in the cluster
    directory.
-2. **Missing table or vanished server:** `\l` lists databases (you may be
-   in another); if Android stopped the server, run `pg_ctl start` again
-   — your data is on disk.
+2. **Missing table or vanished server:** `\l` lists databases (you may
+   be in another); if Android stopped the server, `pg_ctl start`
+   again — your data is on disk.
 
 ## Known limitations on Android
 
@@ -236,8 +233,8 @@ version banners vary by device and release.
   server again yourself.
 - **Local-only by default** — serving other devices needs deliberate
   configuration and is out of scope here.
-- SQLite has none of these issues (no server, no background process), so
-  it is the default choice on Android.
+- SQLite has none of these issues, so it is the default choice on
+  Android.
 
 ## Security considerations
 
@@ -246,10 +243,10 @@ version banners vary by device and release.
   the risk.
 - Use passwords (`createuser --pwprompt`) even for local users, and
   never commit them to version control.
-- Backups hold data in clear text: keep them in the app sandbox and
-  move copies to shared storage (`termux-setup-storage`) only
-  deliberately; keep SQLite files out of world-readable folders — they
-  inherit their location's permissions.
+- Backups are clear text: keep them in the app sandbox, move them to
+  shared storage (`termux-setup-storage`) deliberately, and keep
+  SQLite files out of world-readable folders — they inherit their
+  location's permissions.
 - Stop servers you are not using: less running code means less to attack
   and less battery drain.
 

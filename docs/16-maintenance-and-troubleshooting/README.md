@@ -71,6 +71,8 @@ Uninstall software you no longer use with `pkg uninstall <package>`.
 Your data lives in `~` (Termux private storage). Back it up before
 migrating, upgrading the app, or experimenting:
 
+<img src="../../assets/images/illust-backup.svg" alt="Illustration: tar and rsync copy Termux files into an archive stored off the phone, with a restore path back to a fresh install" width="420">
+
 ```bash
 cd ~
 tar -czf storage/shared/termux-backup-$(date +%Y-%m-%d).tar.gz \

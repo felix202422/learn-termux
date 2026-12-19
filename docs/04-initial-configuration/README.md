@@ -31,7 +31,7 @@ After this chapter you will be able to:
 pkg update && pkg upgrade
 ```
 
-Run this regularly. `pkg` is Termux's convenient interface for package management.
+Run this regularly. `pkg` is Termux's convenient interface for [package management](../glossary.md#package-manager-pkg-and-apt).
 
 ## Allow access to shared storage
 
